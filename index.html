@@ -1,46 +1,207 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Megin – Lift & Eat</title>
+<meta name="description" content="Strength training and food in one app. See what to lift today, log every set with one tap and watch your progress week by week.">
+<meta property="og:title" content="Megin – Lift & Eat">
+<meta property="og:description" content="Strength training and food in one app. Coming to the App Store.">
+<meta property="og:image" content="https://meginapp.com/logo.png">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="preload" href="/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#f5f6f7; --surface:#fff; --ink:#101316; --mute:#565d65; --line:#dfe3e8; --accent:#e8460f; --btn:#0b0b0d; --btn-ink:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#000; --surface:#151517; --ink:#f5f5f7; --mute:#9a9fa6; --line:#2a2a2f; --accent:#ff5a1f; --btn:#fff; --btn-ink:#000; } }
+  @font-face { font-family:"Archivo"; font-weight:400 800; font-display:swap; src:url(/fonts/archivo-text.woff2) format("woff2") }
+  @font-face { font-family:"Archivo Wide"; font-weight:600 900; font-display:swap; src:url(/fonts/archivo-wide.woff2) format("woff2") }
+  :root {
+    --bg:#0c0d0f; --surface:#191b1f; --ink:#f4f5f7; --mute:#a6a9b1; --line:rgba(255,255,255,.10);
+    --accent:#ff5a1f; --btn:#f4f5f7; --btn-ink:#0c0d0f; --glow:#33190e; --frame:#26282d; --frame-edge:rgba(255,255,255,.14);
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f0f1ee; --surface:#fff; --ink:#101317; --mute:#565c63; --line:rgba(16,19,23,.12);
+      --accent:#d9401a; --btn:#101317; --btn-ink:#f4f5f7; --glow:#f5ddd1; --frame:#101317; --frame-edge:rgba(16,19,23,.2); color-scheme:light }
+  }
   * { box-sizing:border-box }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100% }
-  main { max-width:680px; margin:0 auto; padding:28px 20px 80px }
-  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px }
-  .brand { display:inline-flex; align-items:center; gap:9px; font-weight:800; letter-spacing:.2em; text-decoration:none; color:var(--ink); font-size:15px }
-  .brand i { display:inline-block; width:26px; height:17px; background:url(/mark.svg) no-repeat center/contain }
-  nav a { color:var(--mute); text-decoration:none; font-size:14px; margin-left:14px }
-  h1 { font-size:34px; line-height:1.1; letter-spacing:-.02em; margin:0 0 8px }
-  h2 { font-size:20px; margin:30px 0 6px }
-  p, li { color:var(--mute) } p { margin:8px 0 } ul { padding-left:22px; margin:8px 0 }
-  strong { color:var(--ink) } a { color:var(--accent) }
-  .meta { font-size:14px }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px 20px; margin:14px 0 }
-  .card h3 { margin:0 0 4px; font-size:17px }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:999px; background:var(--btn); color:var(--btn-ink); font-weight:600; text-decoration:none; margin-top:10px }
-  footer { margin-top:50px; border-top:1px solid var(--line); padding-top:18px; font-size:14px; color:var(--mute) }
-  footer a { color:var(--mute); margin-right:14px }
+  html { -webkit-text-size-adjust:100% }
+  body { margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.5 "Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif }
+  /* språk: begge ligger i siden, bare ett vises */
+  html[data-lang="en"] [lang="nb"], html[data-lang="nb"] [lang="en"] { display:none }
+  a { color:inherit }
+  .wrap { max-width:1200px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)) }
+
+  .top { background:linear-gradient(180deg,var(--glow) 0,var(--bg) 520px) }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:max(18px,env(safe-area-inset-top,0px)) 18px }
+  .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font:800 15px/1 "Archivo Wide","Archivo",sans-serif; letter-spacing:.16em }
+  .brand svg { width:30px; height:20px; display:block }
+  .lang { display:inline-flex; padding:3px; border-radius:12px; box-shadow:inset 0 0 0 1px var(--line) }
+  .lang a { min-width:44px; min-height:38px; display:grid; place-items:center; padding:0 12px; border-radius:9px; text-decoration:none; font:700 14px/1 "Archivo",sans-serif; color:var(--mute) }
+  html[data-lang="en"] .lang a[data-set="en"], html[data-lang="nb"] .lang a[data-set="nb"] { background:var(--ink); color:var(--bg) }
+
+  .hero { display:grid; gap:36px; padding-block:26px 56px; align-items:center }
+  h1 { margin:0; font:800 clamp(44px,12.5vw,84px)/.96 "Archivo Wide","Archivo",sans-serif; letter-spacing:-.035em; text-wrap:balance }
+  .lead { margin:18px 0 0; max-width:34ch; font-size:19px; line-height:1.45; color:var(--mute) }
+  .soon { display:inline-flex; align-items:center; gap:10px; margin-top:26px; min-height:52px; padding:0 22px; border-radius:16px; background:var(--btn); color:var(--btn-ink); font:700 16px/1 "Archivo",sans-serif }
+  .soon::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent) }
+  .meta { margin:12px 0 0; font-size:14px; color:var(--mute) }
+
+  .phone { margin:0; width:min(300px,78vw); aspect-ratio:603/1311; padding:7px; border-radius:46px; background:var(--frame); box-shadow:0 0 0 1px var(--frame-edge),0 30px 60px -28px rgba(0,0,0,.7) }
+  .phone img { display:block; width:100%; height:100%; border-radius:39px; object-fit:cover; background:#0c0d0f }
+  .duo { justify-self:center; min-width:0 }
+  .duo .back { display:none }
+
+  h2 { margin:0; font:800 clamp(26px,6.4vw,40px)/1.05 "Archivo Wide","Archivo",sans-serif; letter-spacing:-.03em; text-wrap:balance }
+  .sec { padding-block:44px }
+  .sec > .wrap > p.sub { margin:10px 0 0; color:var(--mute); max-width:46ch }
+
+  /* skjermene: sveip sidelengs på telefon, fire i bredden på stor skjerm */
+  .strip { display:grid; grid-auto-flow:column; grid-auto-columns:min(72vw,270px); gap:20px; margin-top:28px; padding-block:6px 18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); scroll-padding-left:max(20px,env(safe-area-inset-left,0px)) }
+  .strip::-webkit-scrollbar { display:none }
+  .strip figure { margin:0; scroll-snap-align:start; display:grid; gap:16px; align-content:start; min-width:0 }
+  .strip .phone { width:100%; border-radius:42px; padding:6px }
+  .strip .phone img { border-radius:36px }
+  figcaption b { display:block; font:700 18px/1.2 "Archivo",sans-serif }
+  figcaption span { display:block; margin-top:4px; font-size:15px; line-height:1.4; color:var(--mute) }
+
+  .facts { display:grid; gap:0; margin:26px 0 0; padding:0; list-style:none; border-top:1px solid var(--line) }
+  .facts li { display:grid; gap:4px; padding:16px 0; border-bottom:1px solid var(--line); align-items:baseline }
+  @media (min-width:560px) and (max-width:899px) { .facts li { grid-template-columns:minmax(0,20ch) minmax(0,1fr); gap:24px } }
+  .facts b { font:700 17px/1.25 "Archivo",sans-serif }
+  .facts span { color:var(--mute) }
+  .facts a, footer .mail { color:var(--ink); text-underline-offset:3px }
+  a.soon { text-decoration:none }
+
+  footer { margin-top:20px; border-top:1px solid var(--line); padding-block:22px max(30px,env(safe-area-inset-bottom,0px)); font-size:14px; color:var(--mute) }
+  footer nav { display:flex; flex-wrap:wrap; gap:6px 18px }
+  footer a { text-decoration:none; padding:6px 0 }
+  footer a:hover, .lang a:hover { color:var(--ink) }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px }
+  footer p { margin:14px 0 0 }
+
+  @media (min-width:900px) {
+    .hero { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:48px; padding-block:40px 76px }
+    h1 { font-size:clamp(52px,6.4vw,84px) }
+    /* to telefoner: forsiden foran, treningsplanen bak */
+    .duo { position:relative; justify-self:end; width:100%; max-width:500px; aspect-ratio:500/731 }
+    .duo .phone { position:absolute; width:63%; padding:1.4%; border-radius:9.2% / 4.3% }
+    .duo .phone img { border-radius:8% / 3.7% }
+    .duo .front { right:0; bottom:0; z-index:1; box-shadow:0 0 0 1px var(--frame-edge),-18px 30px 60px -24px rgba(0,0,0,.75) }
+    .duo .back { display:block; left:0; top:0; width:57% }
+    .lead { font-size:21px }
+    .strip { grid-auto-flow:row; grid-template-columns:repeat(4,minmax(0,1fr)); overflow:visible; max-width:1200px; margin-inline:auto; gap:28px }
+    .sec { padding-block:64px }
+    .facts { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; border-top:0 }
+    .facts li { border-top:1px solid var(--line); border-bottom:0; padding:18px 0 22px; align-content:start }
+    .facts span { max-width:46ch }
+  }
 </style>
 </head>
 <body>
+<div class="top">
+<div class="wrap">
+<header>
+  <a class="brand" href="/" aria-label="Megin">
+    <svg viewBox="40 77 225 146" aria-hidden="true"><polygon points="66.7,160.6 92.3,78 151.4,78 169.2,120.9 205.2,78 264.3,78 258.3,130.2 122.8,151.7 118.6,141.5 115.1,152.9" fill="#ff5a1f"/><polygon points="41.7,222 57.1,172.3 251,141.6 241.7,222 195.7,222 204.1,149 197.9,150 143.2,215.1 121.2,162.1 105.5,164.6 87.7,222" fill="#ff5a1f"/></svg>MEGIN</a>
+  <nav class="lang" aria-label="Language"><a href="#en" data-set="en" hreflang="en">English</a><a href="#nb" data-set="nb" hreflang="nb">Norsk</a></nav>
+</header>
+
 <main>
-<header><a class="brand" href="/"><i></i>MEGIN</a><nav><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/personvern.html">Norsk</a></nav></header>
-
-<h1>Lift heavier.<br>Get bigger.</h1>
-<p>Megin is strength training and food in one app, so simple you actually use it. See what to lift today, log every set with one tap, track your food, and watch your progress week by week.</p>
-<div class="card"><h3>Know what to lift</h3><p>The app remembers last time and tells you the weight for today. Heavier when you earn it.</p></div>
-<div class="card"><h3>Food without the hassle</h3><p>Search the database or scan the barcode. Calories and protein, instantly.</p></div>
-<div class="card"><h3>Progress you can see</h3><p>Records, strength level, recovery, badges and weekly streaks.</p></div>
-<p><strong>Coming to the App Store.</strong> No account needed, no ads, no tracking. Your data is stored on your phone, and an optional account keeps a copy for your next phone.</p>
-<p lang="nb" class="meta">Norsk: Megin er styrketrening og mat i én app. Appen er på norsk og engelsk.</p>
-
-<footer><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/personvern.html">Personvern (norsk)</a><a href="https://www.instagram.com/meginapp/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meginapp" rel="noopener">TikTok</a><span>© 2026 Megin</span></footer>
+<section class="hero">
+  <div>
+    <h1 lang="en">Lift heavier. Get bigger.</h1>
+    <h1 lang="nb">Løft tyngre. Bli større.</h1>
+    <p class="lead" lang="en">Strength training and food in one app. See what to lift today, log every set with one tap and watch your progress week by week.</p>
+    <p class="lead" lang="nb">Styrketrening og mat i én app. Se hva du skal løfte i dag, logg hvert sett med ett trykk og følg fremgangen uke for uke.</p>
+    <a class="soon" lang="en" data-store="Download on the App Store">Coming to the App Store</a>
+    <a class="soon" lang="nb" data-store="Last ned i App Store">Kommer til App Store</a>
+    <p class="meta" lang="en">For iPhone, in English and Norwegian.</p>
+    <p class="meta" lang="nb">For iPhone, på norsk og engelsk.</p>
+  </div>
+  <div class="duo">
+    <figure class="phone back">
+      <img lang="en" src="/img/en-training.jpg" width="603" height="1311" loading="lazy" alt="The training plan: four workouts in an upper-lower program, with today's workout ready to start.">
+      <img lang="nb" src="/img/nb-training.jpg" width="603" height="1311" loading="lazy" alt="Treningsplanen: fire økter i et program for over- og underkropp, med dagens økt klar til start.">
+    </figure>
+    <figure class="phone front">
+      <img lang="en" src="/img/en-home.jpg" width="603" height="1311" loading="lazy" alt="The Megin home screen: today's workout, Lower body A, with six exercises and a Start workout button.">
+      <img lang="nb" src="/img/nb-home.jpg" width="603" height="1311" loading="lazy" alt="Forsiden i Megin: dagens økt, Underkropp A, med seks øvelser og knappen Start økten.">
+    </figure>
+  </div>
+</section>
 </main>
+</div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 lang="en">Open the app. Lift.</h2>
+    <h2 lang="nb">Åpne appen. Løft.</h2>
+    <p class="sub" lang="en">The app remembers last time and tells you the weight for today. Heavier when you earn it.</p>
+    <p class="sub" lang="nb">Appen husker sist og sier hvilken vekt du skal ta i dag. Tyngre når du har fortjent det.</p>
+  </div>
+  <div class="strip" lang="en">
+    <figure><div class="phone"><img src="/img/en-workout.jpg" width="603" height="1311" loading="lazy" alt="A workout in progress: rest timer after the first set of squats."></div><figcaption><b>One tap per set</b><span>Weight and reps are filled in. The rest timer starts by itself.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/en-progress.jpg" width="603" height="1311" loading="lazy" alt="Progress: tonnes lifted this month as a curve against last month."></div><figcaption><b>Progress you can see</b><span>Tonnes lifted, records and week by week, against last month.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/en-muscles.jpg" width="603" height="1311" loading="lazy" alt="Muscle map showing sets per muscle over the last seven days."></div><figcaption><b>Every muscle, last 7 days</b><span>A muscle map you can turn with your finger.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/en-food.jpg" width="603" height="1311" loading="lazy" alt="Food diary: calories left today, with protein, carbs and fat."></div><figcaption><b>Food without the hassle</b><span>Search the database or scan the barcode. Calories and protein, instantly.</span></figcaption></figure>
+  </div>
+  <div class="strip" lang="nb">
+    <figure><div class="phone"><img src="/img/nb-workout.jpg" width="603" height="1311" loading="lazy" alt="En økt som pågår: pause etter første sett med knebøy."></div><figcaption><b>Ett trykk per sett</b><span>Vekt og reps står klart. Pausen starter av seg selv.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/nb-progress.jpg" width="603" height="1311" loading="lazy" alt="Fremgang: tonn løftet denne måneden som en kurve mot forrige måned."></div><figcaption><b>Fremgang du kan se</b><span>Tonn løftet, rekorder og uke for uke, mot forrige måned.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/nb-muscles.jpg" width="603" height="1311" loading="lazy" alt="Muskelkart som viser sett per muskel de siste sju dagene."></div><figcaption><b>Hver muskel, siste 7 dager</b><span>Et muskelkart du kan snu med fingeren.</span></figcaption></figure>
+    <figure><div class="phone"><img src="/img/nb-food.jpg" width="603" height="1311" loading="lazy" alt="Matdagbok: kalorier igjen i dag, med protein, karbo og fett."></div><figcaption><b>Mat uten styr</b><span>Søk i matvaretabellen eller skann strekkoden. Kalorier og protein med en gang.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <h2 lang="en">Your data stays yours.</h2>
+    <h2 lang="nb">Dataene dine er dine.</h2>
+    <ul class="facts" lang="en">
+      <li><b>No ads</b><span>We never sell or share your data, and the app does not follow you across other apps and websites.</span></li>
+      <li><b>Anonymous statistics</b><span>A few signals with no name, email or anything from your log, such as “app opened today”. Details under <a href="/privacy.html">Privacy</a>.</span></li>
+      <li><b>On your phone</b><span>Your data is stored on your phone. An optional account keeps a copy for your next phone.</span></li>
+      <li><b>Works offline</b><span>Train in the basement gym. Everything is saved.</span></li>
+      <li><b>Free to download</b><span>Megin Premium is optional, with a 14-day free trial.</span></li>
+      <li><b>Help</b><span>Write to <a href="mailto:post@meginapp.com">post@meginapp.com</a>. You normally get an answer within two days.</span></li>
+    </ul>
+    <ul class="facts" lang="nb">
+      <li><b>Ingen reklame</b><span>Vi selger eller deler aldri dataene dine, og appen følger deg ikke på tvers av andre apper og nettsteder.</span></li>
+      <li><b>Anonym statistikk</b><span>Noen få signaler uten navn, e-post eller noe fra loggen din, for eksempel «appen ble åpnet i dag». Mer under <a href="/personvern.html">Personvern</a>.</span></li>
+      <li><b>På telefonen din</b><span>Dataene dine lagres på telefonen. En valgfri konto tar vare på en kopi til neste telefon.</span></li>
+      <li><b>Virker uten nett</b><span>Tren i kjelleren. Alt blir lagret.</span></li>
+      <li><b>Gratis å laste ned</b><span>Megin Premium er valgfritt, med 14 dager gratis prøve.</span></li>
+      <li><b>Hjelp</b><span>Skriv til <a href="mailto:post@meginapp.com">post@meginapp.com</a>. Du får normalt svar innen to dager.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+<footer>
+  <nav lang="en" aria-label="Links"><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="https://www.instagram.com/meginapp/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meginapp" rel="noopener">TikTok</a></nav>
+  <nav lang="nb" aria-label="Lenker"><a href="/personvern.html">Personvern</a><a href="/support.html">Støtte</a><a href="https://www.instagram.com/meginapp/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meginapp" rel="noopener">TikTok</a></nav>
+  <p><a class="mail" href="mailto:post@meginapp.com">post@meginapp.com</a></p>
+  <p>© 2026 Megin</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  // Lanseringsdagen: lim inn lenken til appen i App Store her, så blir «Kommer til App Store» en nedlastingsknapp.
+  var APPSTORE="";
+  if(APPSTORE)[].forEach.call(document.querySelectorAll("[data-store]"),function(a){a.href=APPSTORE;a.textContent=a.getAttribute("data-store")});
+  var h=document.documentElement;
+  function pick(){
+    var m=/^#(en|nb)$/.exec(location.hash),l=m?m[1]:null;
+    if(!l){try{l=/^(nb|no|nn)\b/i.test(navigator.language||"")?"nb":"en"}catch(e){l="en"}}
+    h.setAttribute("data-lang",l);h.lang=l;
+    document.title=l==="nb"?"Megin – Trening og mat":"Megin – Lift & Eat";
+  }
+  pick();addEventListener("hashchange",pick);
+})();
+</script>
 </body>
 </html>
