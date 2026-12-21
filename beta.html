@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LBWE5pPtoRHqm3Y9Oyw9Xvzlhhv9zCq7qEK6G4ANAnc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://meginapp.com/beta">
+<title>Megin beta – test it on iPhone</title>
+<meta name="description" content="Test Megin, the strength app for iPhone, before it launches. Free, through Apple's TestFlight.">
+<meta property="og:title" content="Megin beta – test it on iPhone">
+<meta property="og:description" content="Test the strength app before it launches. Free, through Apple's TestFlight.">
+<meta property="og:image" content="https://meginapp.com/logo.png">
+<meta property="og:url" content="https://meginapp.com/beta">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f0f1ee" media="(prefers-color-scheme: light)">
+<link rel="preload" href="/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Samme drakt som forsiden (index.html): farger, skrifter, toppen, telefonrammen og bunnen. */
+  @font-face { font-family:"Archivo"; font-weight:400 800; font-display:swap; src:url(/fonts/archivo-text.woff2) format("woff2") }
+  @font-face { font-family:"Archivo Wide"; font-weight:600 900; font-display:swap; src:url(/fonts/archivo-wide.woff2) format("woff2") }
+  :root {
+    --bg:#0c0d0f; --surface:#191b1f; --ink:#f4f5f7; --mute:#a6a9b1; --line:rgba(255,255,255,.10);
+    --accent:#ff5a1f; --btn:#f4f5f7; --btn-ink:#0c0d0f; --glow:#33190e; --frame:#26282d; --frame-edge:rgba(255,255,255,.14);
+    --field:#121316; --err:#ff8a6b;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f0f1ee; --surface:#fff; --ink:#101317; --mute:#565c63; --line:rgba(16,19,23,.12);
+      --accent:#d9401a; --btn:#101317; --btn-ink:#f4f5f7; --glow:#f5ddd1; --frame:#101317; --frame-edge:rgba(16,19,23,.2);
+      --field:#f7f8f6; --err:#b3300f; color-scheme:light }
+  }
+  * { box-sizing:border-box }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.5 "Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif }
+  /* språk: begge ligger i siden, bare ett vises */
+  html[data-lang="en"] [lang="nb"], html[data-lang="nb"] [lang="en"] { display:none }
+  a { color:inherit }
+  .wrap { max-width:1200px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)) }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+
+  .top { background:linear-gradient(180deg,var(--glow) 0,var(--bg) 520px) }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:max(18px,env(safe-area-inset-top,0px)) 18px }
+  .brand { display:inline-flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; font:800 15px/1 "Archivo Wide","Archivo",sans-serif; letter-spacing:.16em }
+  .brand svg { width:30px; height:20px; display:block }
+  .lang { display:inline-flex; padding:3px; border-radius:12px; box-shadow:inset 0 0 0 1px var(--line) }
+  .lang a { min-width:44px; min-height:38px; display:grid; place-items:center; padding:0 12px; border-radius:9px; text-decoration:none; font:700 14px/1 "Archivo",sans-serif; color:var(--mute) }
+  html[data-lang="en"] .lang a[data-set="en"], html[data-lang="nb"] .lang a[data-set="nb"] { background:var(--ink); color:var(--bg) }
+
+  /* Første skjerm: hva Megin er, knappen til TestFlight, tre steg og ett bilde fra appen */
+  .hero { display:grid; gap:34px; padding-block:18px 8px; align-items:center }
+  .tag { display:inline-flex; align-items:center; gap:8px; margin:0 0 16px; padding:6px 12px 6px 10px; border-radius:999px; box-shadow:inset 0 0 0 1px var(--line); font:700 13px/1 "Archivo",sans-serif; color:var(--mute) }
+  .tag::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent) }
+  h1 { margin:0; font:800 clamp(40px,11.4vw,80px)/.98 "Archivo Wide","Archivo",sans-serif; letter-spacing:-.035em; text-wrap:balance }
+  .lead { margin:16px 0 0; max-width:36ch; font-size:18px; line-height:1.45; color:var(--mute) }
+  .go { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; max-width:380px; margin-top:24px; min-height:56px; padding:0 22px; border-radius:16px; background:var(--btn); color:var(--btn-ink); font:700 17px/1 "Archivo",sans-serif; text-decoration:none }
+  .go svg { width:18px; height:18px; flex:none }
+  .go .soon { display:none }
+  html[data-beta="closed"] .go .open { display:none }
+  html[data-beta="closed"] .go .soon { display:inline }
+  .steps { display:flex; flex-wrap:wrap; gap:6px 16px; margin:14px 0 0; padding:0; list-style:none; font-size:14px; line-height:1.3; color:var(--mute) }
+  .steps li { display:inline-flex; align-items:center; gap:7px }
+  .steps li::before { content:attr(data-n); display:grid; place-items:center; width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 1px var(--line); font:700 11px/1 "Archivo",sans-serif; color:var(--ink) }
+  .steps a { color:var(--ink); text-underline-offset:3px }
+
+  .phone { margin:0; width:min(300px,78vw); aspect-ratio:603/1311; padding:7px; border-radius:46px; background:var(--frame); box-shadow:0 0 0 1px var(--frame-edge),0 30px 60px -28px rgba(0,0,0,.7) }
+  .phone img { display:block; width:100%; height:100%; border-radius:39px; object-fit:cover; background:#0c0d0f }
+  .shot { justify-self:center; width:min(280px,72vw) }
+
+  h2 { margin:0; font:800 clamp(24px,6vw,36px)/1.08 "Archivo Wide","Archivo",sans-serif; letter-spacing:-.03em; text-wrap:balance }
+  .sec { padding-block:40px 0 }
+
+  /* Grunnlegger og lanseringslisten */
+  .pair { display:grid; gap:16px }
+  .card { padding:24px 22px 22px; border-radius:24px; background:var(--surface); box-shadow:0 0 0 1px var(--line) }
+  .card h2 { font-size:clamp(24px,6vw,30px) }
+  .kicker { display:block; margin-bottom:10px; font:700 13px/1 "Archivo",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--accent) }
+  .ticks { margin:16px 0 0; padding:0; list-style:none; display:grid; gap:10px }
+  .ticks li { position:relative; padding-left:28px; line-height:1.4 }
+  .ticks li::before { content:""; position:absolute; left:2px; top:.42em; width:14px; height:8px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg) }
+  .more { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:15px; color:var(--mute); text-underline-offset:3px }
+  .more:hover { color:var(--ink) }
+  .card p.sub { margin:10px 0 0; color:var(--mute) }
+
+  .join { margin-top:18px }
+  .field { display:grid; gap:10px }
+  .input { width:100%; min-height:54px; padding:0 16px; border:0; border-radius:14px; background:var(--field); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line); font:400 17px/1 "Archivo",sans-serif }
+  .input::placeholder { color:var(--mute); opacity:.8 }
+  .input:focus { outline:none; box-shadow:inset 0 0 0 2px var(--accent) }
+  .input[aria-invalid="true"] { box-shadow:inset 0 0 0 2px var(--err) }
+  .btn { position:relative; min-height:54px; padding:0 22px; border:0; border-radius:14px; background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); font:700 16px/1 "Archivo",sans-serif; cursor:pointer }
+  .btn:disabled { opacity:.6; cursor:default }
+  .busy .btn .lbl { visibility:hidden }
+  .spin { display:none; position:absolute; inset:0; margin:auto; width:18px; height:18px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:sp .8s linear infinite }
+  .busy .spin { display:block }
+  @keyframes sp { to { transform:rotate(360deg) } }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+  .msg { margin:10px 0 0; min-height:0; font-size:15px; color:var(--err) }
+  .msg:empty { display:none }
+  .msg button { padding:0; border:0; background:none; color:var(--ink); font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+  .fine { margin:12px 0 0; font-size:13px; line-height:1.45; color:var(--mute) }
+  .fine a { color:var(--ink); text-underline-offset:2px }
+  #sent { display:none; margin-top:18px; padding:16px 16px 14px; border-radius:14px; background:var(--field); box-shadow:inset 0 0 0 1px var(--line) }
+  #sent b.h { display:block; font:700 17px/1.3 "Archivo",sans-serif }
+  #sent p { margin:6px 0 0; color:var(--mute); font-size:15px }
+  #sent button { margin-top:4px; min-height:44px; padding:0; border:0; background:none; color:var(--ink); font:600 15px/1.2 "Archivo",sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+  html[data-state="sent"] #sent { display:block }
+  html[data-state="sent"] .join { display:none }
+
+  /* Spørsmål: foldes ut */
+  .faq { margin:18px 0 0; border-top:1px solid var(--line); max-width:760px }
+  .faq details { border-bottom:1px solid var(--line) }
+  .faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:58px; padding:12px 0; list-style:none; cursor:pointer; font:700 17px/1.3 "Archivo",sans-serif }
+  .faq summary::-webkit-details-marker { display:none }
+  .faq summary::after { content:""; flex:none; width:9px; height:9px; margin-right:6px; border-right:2px solid var(--mute); border-bottom:2px solid var(--mute); transform:translateY(-3px) rotate(45deg); transition:transform .2s }
+  .faq details[open] summary::after { transform:translateY(2px) rotate(-135deg) }
+  @media (prefers-reduced-motion: reduce) { .faq summary::after { transition:none } }
+  .faq summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px }
+  .faq p { margin:0 0 18px; max-width:62ch; color:var(--mute) }
+  .faq p a { color:var(--ink); text-underline-offset:3px }
+
+  .sign { margin:0; font-size:15px; color:var(--mute) }
+  .sign b { display:block; margin-top:2px; font-weight:700; color:var(--ink) }
+
+  footer { margin-top:44px; border-top:1px solid var(--line); padding-block:22px max(30px,env(safe-area-inset-bottom,0px)); font-size:14px; color:var(--mute) }
+  footer nav { display:flex; flex-wrap:wrap; gap:6px 18px }
+  footer a { text-decoration:none; padding:6px 0 }
+  footer a:hover, .lang a:hover { color:var(--ink) }
+  a:focus-visible, button:focus-visible, .go:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px }
+  footer p { margin:14px 0 0 }
+  footer .mail { display:inline-flex; align-items:center; min-height:44px; text-decoration:none }
+  footer p:has(.mail) { margin-top:4px }
+
+  @media (min-width:900px) {
+    .hero { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; padding-block:36px 24px }
+    h1 { font-size:clamp(52px,5.6vw,76px) }
+    .lead { font-size:20px }
+    .shot { justify-self:end; width:300px; margin-right:40px }
+    .sec { padding-block:64px 0 }
+    .pair { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:stretch }
+    .card { padding:32px 32px 30px }
+    .field { grid-template-columns:minmax(0,1fr) auto }
+    .faq-wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:48px; align-items:start }
+    .faq { margin-top:0 }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+<div class="wrap">
+<header>
+  <a class="brand" href="/" aria-label="Megin">
+    <svg viewBox="40 77 225 146" aria-hidden="true"><polygon points="66.7,160.6 92.3,78 151.4,78 169.2,120.9 205.2,78 264.3,78 258.3,130.2 122.8,151.7 118.6,141.5 115.1,152.9" fill="#ff5a1f"/><polygon points="41.7,222 57.1,172.3 251,141.6 241.7,222 195.7,222 204.1,149 197.9,150 143.2,215.1 121.2,162.1 105.5,164.6 87.7,222" fill="#ff5a1f"/></svg>MEGIN</a>
+  <nav class="lang" aria-label="Language"><a href="#en" data-set="en" hreflang="en">English</a><a href="#nb" data-set="nb" hreflang="nb">Norsk</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="tag"><span lang="en">Beta for iPhone</span><span lang="nb">Beta for iPhone</span></p>
+    <h1 lang="en">Test Megin before anyone else.</h1>
+    <h1 lang="nb">Test Megin før alle andre.</h1>
+    <p class="lead" lang="en">Megin is a strength app for iPhone that gives you the weight for every set, and you log each set with one tap.</p>
+    <p class="lead" lang="nb">Megin er en styrkeapp for iPhone som gir deg vekta for hvert sett, og du logger settet med ett trykk.</p>
+    <!-- Lenken til TestFlight: bytt TESTFLIGHT_URL med den offentlige lenken (https://testflight.apple.com/join/…).
+         Til den er på plass, viser knappen «Betaen åpner snart» og tar deg ned til listen. -->
+    <a class="go" id="tf" href="TESTFLIGHT_URL" rel="noopener">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v10M5.5 8.8 10 13.3l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="open"><span lang="en">Join the beta on iPhone</span><span lang="nb">Bli tester på iPhone</span></span>
+      <span class="soon"><span lang="en">The beta opens soon</span><span lang="nb">Betaen åpner snart</span></span>
+    </a>
+    <ol class="steps" lang="en" aria-label="How it works">
+      <li data-n="1"><span>Install <a href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">TestFlight</a></span></li>
+      <li data-n="2">Open the link</li>
+      <li data-n="3">Train as usual</li>
+    </ol>
+    <ol class="steps" lang="nb" aria-label="Slik gjør du">
+      <li data-n="1"><span>Installer <a href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">TestFlight</a></span></li>
+      <li data-n="2">Åpne lenken</li>
+      <li data-n="3">Tren som vanlig</li>
+    </ol>
+  </div>
+  <figure class="phone shot">
+    <img lang="en" src="/img/en-workout.jpg" width="603" height="1311" alt="A workout in Megin: rest timer after the first set of squats, with the next set ready at 32.5 kg for 9 reps.">
+    <img lang="nb" src="/img/nb-workout.jpg" width="603" height="1311" alt="En økt i Megin: pause etter første sett med knebøy, og neste sett klart med 32,5 kg og 9 reps.">
+  </figure>
+</section>
+</main>
+</div>
+</div>
+
+<div class="wrap">
+<section class="sec">
+  <div class="pair">
+    <!-- Grunnlegger: takken til testerne (testere-plan.md, del 3) -->
+    <div class="card" id="grunnlegger">
+      <span class="kicker" lang="en">Thank you</span><span class="kicker" lang="nb">Takk</span>
+      <h2 lang="en">Become a Founder</h2>
+      <h2 lang="nb">Bli Grunnlegger</h2>
+      <ul class="ticks" lang="en">
+        <li>6 months of Premium, free, when Megin launches.</li>
+        <li>Log 5 workouts on 3 different days and send one piece of feedback with your email.</li>
+        <li>For ages 16 and up. Never renews, no card.</li>
+      </ul>
+      <ul class="ticks" lang="nb">
+        <li>6 måneder Premium gratis når Megin lanseres.</li>
+        <li>Logg 5 økter på 3 ulike dager, og send én tilbakemelding med e-posten din.</li>
+        <li>For deg som er 16 eller eldre. Fornyes ikke, ingen kort.</li>
+      </ul>
+      <a class="more" href="#terms" lang="en">Full terms</a><a class="more" href="#vilkar" lang="nb">Fulle vilkår</a>
+    </div>
+
+    <!-- Lanseringslisten: samme funksjon og tabell som ventelisten (waitlist), med kilde fra ?s= -->
+    <div class="card" id="liste">
+      <h2 lang="en">No iPhone, or just want to know when it’s out?</h2>
+      <h2 lang="nb">Ikke iPhone, eller vil bare vite når den kommer?</h2>
+      <p class="sub" lang="en">Leave your email and we’ll tell you when Megin launches.</p>
+      <p class="sub" lang="nb">Skriv e-posten din, så sier vi fra når Megin kommer.</p>
+      <form class="join" id="join" action="https://rogbwlmngjofojlubqip.supabase.co/functions/v1/waitlist" method="post" novalidate>
+        <div class="field">
+          <label for="email" class="sr"><span lang="en">Email address</span><span lang="nb">E-postadresse</span></label>
+          <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false"
+            enterkeyhint="send" maxlength="254" required placeholder="you@email.com" aria-describedby="msg fine">
+          <button class="btn" type="submit"><span class="lbl"><span lang="en">Notify me</span><span lang="nb">Si fra til meg</span></span><span class="spin" aria-hidden="true"></span></button>
+        </div>
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="src" value="direkte">
+        <input type="hidden" name="t" value="">
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="msg" id="msg" role="alert" aria-live="assertive"></p>
+        <p class="fine" id="fine">
+          <span lang="en">We store only your email, language, sign-up time and which link brought you here, to send you the beta invite and tell you when the app launches. You confirm by email first and can unsubscribe with one tap. <a href="/privacy.html#waitlist">Privacy</a></span>
+          <span lang="nb">Vi lagrer bare e-posten din, språket, når du meldte deg på og hvilken lenke du kom fra, for å sende deg betainvitasjon og beskjed når appen kommer. Du bekrefter på e-post først og kan melde deg av med ett trykk. <a href="/personvern.html#venteliste">Personvern</a></span>
+        </p>
+      </form>
+      <div id="sent" tabindex="-1">
+        <b class="h"><span lang="en">Check your inbox</span><span lang="nb">Sjekk e-posten din</span></b>
+        <p><span lang="en">We sent a link to <b class="who">your email</b>. Tap it to confirm. Nothing after a minute? Check spam.</span><span lang="nb">Vi har sendt en lenke til <b class="who">e-posten din</b>. Trykk på den for å bekrefte. Ingenting etter et minutt? Sjekk søppelpost.</span></p>
+        <button type="button" id="again"><span lang="en">Use a different email</span><span lang="nb">Bruk en annen e-post</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="faq-wrap">
+    <h2 lang="en">Questions</h2>
+    <h2 lang="nb">Spørsmål</h2>
+    <div class="faq" lang="en">
+      <details><summary>What is TestFlight?</summary><p>Apple’s own app for testing apps before they reach the App Store. It’s free. You install Megin through it, and new versions arrive by themselves.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. The beta is free and we never ask for a card. Founders get 6 months of Premium for free when the app launches.</p></details>
+      <details><summary>What happens to my data?</summary><p>What you log is stored on your phone, and an account is optional. Through TestFlight we get crash reports and the feedback you choose to send. We don’t see your name or email unless you write it yourself. Everything is in <a href="/privacy.html">Privacy</a>.</p></details>
+      <details><summary>Can I stop?</summary><p>Yes, whenever you like. Delete the app or tap Stop Testing in TestFlight. You don’t need to tell us.</p></details>
+      <details><summary>Can I share what I see?</summary><p>Please share the link with someone who lifts. Hold off on screenshots and videos on social media until launch, as a lot will change along the way.</p></details>
+      <details id="terms"><summary>Founder terms</summary><p>Founder: 6 months of Megin Premium, free. For testers aged 16+ who log at least 5 workouts on at least 3 different days during the beta and send at least one piece of feedback including their email. The code is emailed when Megin launches and must be redeemed by the date in that email. It does not renew and costs nothing. One code per person, no cash value. The reward has nothing to do with App Store ratings or reviews.</p></details>
+    </div>
+    <div class="faq" lang="nb">
+      <details><summary>Hva er TestFlight?</summary><p>Apples egen app for å teste apper før de kommer i App Store. Den er gratis. Du installerer Megin gjennom den, og nye versjoner kommer av seg selv.</p></details>
+      <details><summary>Koster det noe?</summary><p>Nei. Betaen er gratis, og vi spør aldri om kort. Grunnleggere får 6 måneder Premium gratis når appen lanseres.</p></details>
+      <details><summary>Hva skjer med dataene mine?</summary><p>Det du logger, lagres på telefonen din, og konto er valgfritt. Gjennom TestFlight får vi krasjrapporter og tilbakemeldingene du velger å sende. Vi ser ikke navnet eller e-posten din, med mindre du skriver den selv. Alt står under <a href="/personvern.html">Personvern</a>.</p></details>
+      <details><summary>Kan jeg slutte?</summary><p>Ja, når du vil. Slett appen, eller stopp testingen i TestFlight. Du trenger ikke si fra.</p></details>
+      <details><summary>Kan jeg dele det jeg ser?</summary><p>Del gjerne lenken med noen som trener. Vent med skjermbilder og video i sosiale medier til lanseringen, for mye endres underveis.</p></details>
+      <details id="vilkar"><summary>Vilkår for Grunnlegger</summary><p>Grunnlegger: 6 måneder Megin Premium, gratis. For deg som er 16 år eller eldre, logger minst 5 økter på minst 3 ulike dager i testperioden og sender minst én tilbakemelding med e-posten din. Koden sendes på e-post når Megin lanseres og må løses inn innen datoen i e-posten. Premium fornyes ikke og koster ingenting. Én kode per person. Koden kan ikke byttes i penger. Har du ikke lyst til å anmelde appen, trenger du ikke det, og premien har ingenting med anmeldelser å gjøre.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="sign" lang="en">Thanks for helping. I read every piece of feedback myself.<b>Aleks, maker of Megin</b></p>
+  <p class="sign" lang="nb">Takk for at du hjelper. Jeg leser hver tilbakemelding selv.<b>Aleks, som lager Megin</b></p>
+</section>
+
+<footer>
+  <nav lang="en" aria-label="Links"><a href="/">Megin</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="https://www.instagram.com/meginapp/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meginapp" rel="noopener">TikTok</a></nav>
+  <nav lang="nb" aria-label="Lenker"><a href="/">Megin</a><a href="/personvern.html">Personvern</a><a href="/support.html">Støtte</a><a href="https://www.instagram.com/meginapp/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@meginapp" rel="noopener">TikTok</a></nav>
+  <p><a class="mail" href="mailto:post@meginapp.com">post@meginapp.com</a></p>
+  <p>© 2026 Megin</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var FN="https://rogbwlmngjofojlubqip.supabase.co/functions/v1/waitlist";
+  var d=document,h=d.documentElement,loaded=Date.now();
+  var $=function(s){return d.querySelector(s)};
+
+  /* TestFlight: til den ekte lenken står i href, tar knappen deg ned til listen i stedet. */
+  var tf=$("#tf");
+  if(!/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(tf.getAttribute("href")||"")){h.setAttribute("data-beta","closed");tf.setAttribute("href","#liste");tf.removeAttribute("rel")}
+
+  /* Kilde: ?s= sier hvilken lenke du kom fra. Ett fast ord, ellers «direkte». Sendes bare med påmeldingen.
+     Ingen informasjonskapsler, ingenting lagres i nettleseren, og ?s= fjernes fra adressen. */
+  var q=new URLSearchParams(location.search);
+  var SRC=(function(){var s=String(q.get("s")||"").toLowerCase();return["tt","ig","reddit","del","annet","skaper","fb"].indexOf(s)>-1?s:"direkte"})();
+  if(location.search)history.replaceState(null,"",location.pathname+location.hash);
+
+  /* Språk: #en/#nb, ?l=, ellers nettleserens. Som forsiden. */
+  var T={
+    en:{title:"Megin beta – test it on iPhone",ph:"you@email.com",empty:"Enter your email address.",invalid:"Enter a valid email address, like name@example.com.",mean:"Did you mean ",
+      rate:"Too many tries. Wait a few minutes and try again.",net:"Couldn’t connect. Check your connection and try again.",server:"Something went wrong on our side. Try again in a moment."},
+    nb:{title:"Megin beta – test på iPhone",ph:"deg@epost.no",empty:"Skriv inn e-postadressen din.",invalid:"Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no.",mean:"Mente du ",
+      rate:"For mange forsøk. Vent noen minutter og prøv igjen.",net:"Fikk ikke kontakt. Sjekk nettet og prøv igjen.",server:"Noe gikk galt hos oss. Prøv igjen om litt."}
+  };
+  var lang="en",email=$("#email"),form=$("#join"),msg=$("#msg"),lastErr=null,LANG=$("input[name=lang]"),SRCI=$("input[name=src]");
+  function pick(){
+    var m=/^#(en|nb)$/.exec(location.hash),l=m?m[1]:(q.get("l")==="nb"||q.get("l")==="en"?q.get("l"):null);
+    if(!l&&h.getAttribute("data-lang-set"))l=lang;
+    if(!l){try{l=/^(nb|no|nn)\b/i.test(navigator.language||"")?"nb":"en"}catch(e){l="en"}}
+    lang=l;h.setAttribute("data-lang",l);h.lang=l;h.setAttribute("data-lang-set","1");
+    d.title=T[l].title;email.placeholder=T[l].ph;
+    LANG.value=l;SRCI.value=SRC;
+    if(lastErr)showErr(lastErr[0],lastErr[1]);
+  }
+  function terms(){var m=/^#(vilkar|terms)$/.exec(location.hash);if(m){var t=d.getElementById(lang==="nb"?"vilkar":"terms");t.open=true}}
+  pick();terms();addEventListener("hashchange",function(){pick();terms()});
+  [].forEach.call(d.querySelectorAll(".more"),function(m){m.addEventListener("click",function(){d.getElementById(lang==="nb"?"vilkar":"terms").open=true})});
+
+  /* E-post: sjekk og forslag ved vanlige skrivefeil (samme som ventelisten) */
+  var RE=/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/;
+  var FIX={"gmial.com":"gmail.com","gamil.com":"gmail.com","gmai.com":"gmail.com","gnail.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.no":"gmail.com","gmal.com":"gmail.com",
+    "hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmail.con":"hotmail.com","hotmal.com":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com",
+    "icloud.co":"icloud.com","icoud.com":"icloud.com","iclod.com":"icloud.com","icloud.con":"icloud.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","online.n":"online.no","live.con":"live.com"};
+  function clearErr(){lastErr=null;msg.textContent="";email.removeAttribute("aria-invalid")}
+  function showErr(key,fix){
+    lastErr=[key,fix];msg.textContent="";
+    if(key==="mean"){
+      msg.appendChild(d.createTextNode(T[lang].mean));
+      var b=d.createElement("button");b.type="button";b.textContent=fix;
+      b.addEventListener("click",function(){email.value=fix;clearErr();email.focus()});
+      msg.appendChild(b);msg.appendChild(d.createTextNode("?"));
+    }else msg.textContent=T[lang][key];
+    if(key==="empty"||key==="invalid")email.setAttribute("aria-invalid","true");
+  }
+  email.addEventListener("input",function(){if(lastErr)clearErr()});
+
+  var busy=false,offered="";
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(busy)return;
+    var v=String(email.value||"").trim().toLowerCase();email.value=v;
+    if(!v){showErr("empty");email.focus();return}
+    if(v.length>254||!RE.test(v)){showErr("invalid");email.focus();return}
+    var dom=v.split("@")[1];
+    if(FIX[dom]&&offered!==v){offered=v;showErr("mean",v.split("@")[0]+"@"+FIX[dom]);return}
+    clearErr();busy=true;form.classList.add("busy");form.setAttribute("aria-busy","true");form.querySelector(".btn").disabled=true;
+    fetch(FN,{method:"POST",body:new URLSearchParams({email:v,lang:lang,src:SRC,company:form.company.value,t:String(Date.now()-loaded)}),headers:{Accept:"application/json"},credentials:"omit",mode:"cors"})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.status=r.status;return j})})
+      .then(function(j){
+        if(j.ok){[].forEach.call(d.querySelectorAll(".who"),function(w){w.textContent=v});h.setAttribute("data-state","sent");form.reset();offered="";$("#sent").focus({preventScroll:true})}
+        else showErr(j.error==="invalid"?"invalid":j.status===429||j.error==="rate"?"rate":"server");
+      })
+      .catch(function(){showErr("net")})
+      .then(function(){busy=false;form.classList.remove("busy");form.removeAttribute("aria-busy");form.querySelector(".btn").disabled=false;LANG.value=lang;SRCI.value=SRC});
+  });
+  $("#again").addEventListener("click",function(){h.removeAttribute("data-state");email.focus()});
+})();
+</script>
+</body>
+</html>
