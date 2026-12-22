@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-AvJwrBAjJ37rdcJOe41tjGNdINwUwG5ofHLpG2Phpvg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-A7oo5rUjzZl10vHMPZ5SEOVW0Ds5WV4i+OKQuz95Fy4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -436,6 +436,13 @@ html.io .blk.in::before { transform:none }
   *, *::before, *::after { animation:none !important; transition:none !important }
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://meginapp.com/#org","name":"Megin","url":"https://meginapp.com/","logo":"https://meginapp.com/logo.png","email":"post@meginapp.com","sameAs":["https://www.instagram.com/meginapp","https://www.tiktok.com/@meginapp"]},
+{"@type":"WebSite","@id":"https://meginapp.com/#site","url":"https://meginapp.com/","name":"Megin","inLanguage":["en","nb"],"publisher":{"@id":"https://meginapp.com/#org"}},
+{"@type":"MobileApplication","name":"Megin","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Strength training and food tracking in one app for iPhone. Not released yet.","url":"https://meginapp.com/","publisher":{"@id":"https://meginapp.com/#org"}}
+]}
+</script>
 </head>
 <body>
 
@@ -543,7 +550,7 @@ html.io .blk.in::before { transform:none }
     <div class="ph"><div class="phone"><div class="screen">
       <img id="shot" class="sw" width="780" height="1688" decoding="async" alt="">
       <img id="shot-l" class="sw" width="780" height="1688" decoding="async" alt="">
-      <noscript><picture><source media="(prefers-color-scheme: light)" srcset="/img/app-en-lys.jpg"><img src="/img/app-en.jpg" width="780" height="1688" alt="The Megin app during a workout: goblet squat, first set logged and the rest timer running."></picture></noscript>
+      <noscript><picture><source media="(prefers-color-scheme: light)" type="image/webp" srcset="/img/app-en-lys.webp"><source media="(prefers-color-scheme: light)" srcset="/img/app-en-lys.jpg"><source type="image/webp" srcset="/img/app-en.webp"><img src="/img/app-en.jpg" width="780" height="1688" alt="The Megin app during a workout: goblet squat, first set logged and the rest timer running."></picture></noscript>
       <video id="film" muted playsinline loop preload="none" aria-hidden="true"></video>
     </div></div></div>
   </figure>
@@ -662,8 +669,9 @@ html.io .blk.in::before { transform:none }
   var lang, theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
   function shots() {
     var on = $(theme === "light" ? "#shot-l" : "#shot"), off = $(theme === "light" ? "#shot" : "#shot-l");
-    var src = "/img/app-" + lang + (theme === "light" ? "-lys" : "") + ".jpg";
-    if (on.getAttribute("src") !== src) on.src = src;
+    var base = "/img/app-" + lang + (theme === "light" ? "-lys" : ""), src = base + ".webp";
+    /* WebP (ca. halv størrelse) med jpg som reserve for nettlesere uten WebP */
+    if (on.getAttribute("data-b") !== base) { on.setAttribute("data-b", base); on.fetchPriority = "high"; on.onerror = function () { on.onerror = null; on.src = base + ".jpg"; }; on.src = src; }
     on.alt = T[lang].alt; on.removeAttribute("aria-hidden"); on.classList.add("on");
     off.alt = ""; off.setAttribute("aria-hidden", "true"); off.classList.remove("on");
   }
@@ -747,7 +755,10 @@ html.io .blk.in::before { transform:none }
   email.addEventListener("input", function () { if (lastErr) clearErr(); });
 
   function send(body) {
-    return fetch(FN, { method: "POST", body: new URLSearchParams(body), headers: { Accept: "application/json" }, credentials: "omit", mode: "cors" })
+    /* Henger nettet, gir vi opp etter 15 s, så knappen aldri blir stående og snurre */
+    var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function () { ac.abort(); }, 15000);
+    return fetch(FN, { method: "POST", body: new URLSearchParams(body), headers: { Accept: "application/json" }, credentials: "omit", mode: "cors", signal: ac ? ac.signal : undefined })
+      .then(function (r) { clearTimeout(tm); return r; }, function (e) { clearTimeout(tm); throw e; })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
   }
 
