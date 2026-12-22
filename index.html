@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-uHZHIhS50APX8qhjB0XswFkwvRg28fg2v2JFie7lgVo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-QC7/a1hI/dHuifL/IME8JhZPh8uX9KyF5sAh14zQdRs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://meginapp.com/">
 <meta property="og:site_name" content="Megin">
 <meta property="og:title" content="Megin – Strength training and food, in one app">
-<meta property="og:description" content="Coming to iPhone. Join the waitlist to hear when it launches.">
+<meta property="og:description" content="Coming to iPhone. The first 1,000 on the waitlist get 3 months of Premium free.">
 <meta property="og:image" content="https://meginapp.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -201,6 +201,19 @@ h1 .soft { color:var(--ink3) }
 @media (min-width:560px) { .lede { font-size:19px } }
 
 /* ── Skjema ── */
+.lede b { color:var(--ink); font-weight:700 }
+/* tilbudet: «full» når de 1000 er delt ut, da vises den vanlige teksten */
+.o-off, html[data-offer="full"] .o-on, .p-yes, html[data-place] .p-no { display:none }
+html[data-offer="full"] .o-off { display:block }
+html[data-place] p.p-yes { display:block } html[data-place] span.p-yes { display:inline }
+.left { margin-top:24px; display:grid; gap:10px; max-width:360px }
+.left[hidden] { display:none }
+.left p { margin:0; font:600 15px/1.2 "Archivo", sans-serif; color:var(--ink2) }
+.left b { color:var(--ink); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums }
+.left > i { display:block; height:4px; border-radius:2px; background:var(--track); overflow:hidden }
+.left > i > i { display:block; height:100%; border-radius:2px; background:var(--signal); transform-origin:left; transition:transform .9s var(--ease) }
+html:not([data-state="idle"]):not([data-state="expired"]) .left { display:none }
+.panel .num { font-variant-numeric:tabular-nums }
 .join { margin-top:32px }
 .field { position:relative; display:grid; gap:12px }
 .input { width:100%; height:56px; margin:0; padding:0 22px; border:0; border-radius:999px; outline:0;
@@ -523,7 +536,9 @@ html.io .blk.in::before { transform:none }
     <p class="status"><span class="dot" aria-hidden="true"></span><span lang="en">Coming to iPhone</span><span lang="nb">Kommer til iPhone</span></p>
 
     <h1 id="h1"><span lang="en">Strength training and food, <span class="soft">in&nbsp;one&nbsp;app.</span></span><span lang="nb">Styrketrening og mat, <span class="soft">i&nbsp;én&nbsp;app.</span></span></h1>
-    <p class="lede"><span lang="en">Hear when it launches, and get a chance to try the beta first. Limited spots.</span><span lang="nb">Få beskjed når appen kommer, og mulighet til å prøve betaen først. Begrenset antall plasser.</span></p>
+    <p class="lede o-on"><span lang="en">The first 1,000 on the waitlist get <b>3&nbsp;months of Premium free</b> when the app launches.</span><span lang="nb">De første 1000 på ventelisten får <b>3&nbsp;måneder Premium gratis</b> når appen kommer.</span></p>
+    <p class="lede o-off"><span lang="en">Hear when it launches, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når appen kommer, og mulighet til å prøve betaen først.</span></p>
+    <div class="left" id="left" hidden><p><b id="left-n"></b> <span lang="en">of 1,000 spots left</span><span lang="nb">av 1000 plasser igjen</span></p><i aria-hidden="true"><i id="left-b"></i></i></div>
 
     <div id="expired" class="panel exp" tabindex="-1" aria-labelledby="h-exp">
       <h2 id="h-exp"><span lang="en">This link has expired</span><span lang="nb">Lenken er utløpt</span></h2>
@@ -568,8 +583,9 @@ html.io .blk.in::before { transform:none }
     </div>
 
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
-      <h2 id="h-conf"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></h2>
-      <p><span lang="en">Thanks for joining early. You’ll hear from us when the beta opens and when the app launches. The beta has a limited number of spots.</span><span lang="nb">Takk for at du er tidlig ute. Du hører fra oss når betaen åpner og når appen kommer. Betaen har et begrenset antall plasser.</span></p>
+      <h2 id="h-conf"><span class="p-no"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></span><span class="p-yes"><span lang="en">You’re number <span class="num"></span></span><span lang="nb">Du er nummer <span class="num"></span></span></span></h2>
+      <p class="won p-yes"><span lang="en">3 months of Premium is yours. We’ll email you the code when the app launches.</span><span lang="nb">3 måneder Premium er ditt. Koden kommer på e-post når appen er ute.</span></p>
+      <p class="p-no"><span lang="en">Thanks for joining early. You’ll hear from us when the beta opens and when the app launches. The beta has a limited number of spots.</span><span lang="nb">Takk for at du er tidlig ute. Du hører fra oss når betaen åpner og når appen kommer. Betaen har et begrenset antall plasser.</span></p>
       <ol class="steps">
         <li class="done"><span lang="en">Email confirmed</span><span lang="nb">E-posten er bekreftet</span></li>
         <li class="now"><span lang="en">Word when the beta opens</span><span lang="nb">Beskjed når betaen åpner</span></li>
@@ -641,7 +657,11 @@ html.io .blk.in::before { transform:none }
         <dt><span lang="en">When is it coming?</span><span lang="nb">Når kommer appen?</span></dt>
         <dd><span lang="en">We’re aiming for early 2027. If you’re on the list, you’ll get an email the day it’s out.</span><span lang="nb">Vi sikter mot tidlig i 2027. Står du på listen, får du en <span class="nw">e-post</span> den dagen den kommer.</span></dd>
       </div>
-      <div class="rv" style="--i:1">
+      <div class="rv o-on" style="--i:1">
+        <dt><span lang="en">How do I get 3 months free?</span><span lang="nb">Hvordan får jeg 3 måneder gratis?</span></dt>
+        <dd><span lang="en">Join the waitlist and confirm your email. If you’re among the first 1,000, we email you a Premium code on launch day. One code per person, for iPhone.</span><span lang="nb">Meld deg på ventelisten og bekreft e-posten. Er du blant de 1000 første, får du en Premium-kode på <span class="nw">e-post</span> lanseringsdagen. Én kode per person, for iPhone.</span></dd>
+      </div>
+      <div class="rv" style="--i:2">
         <dt><span lang="en">What does it cost?</span><span lang="nb">Hva koster den?</span></dt>
         <dd><span lang="en">Logging your workouts will be free, with no limit. An optional Premium subscription will add more.</span><span lang="nb">Logging av økter blir gratis, uten grense. Et valgfritt Premium-abonnement gir mer.</span></dd>
       </div>
@@ -861,6 +881,7 @@ html.io .blk.in::before { transform:none }
     var cm = $("#msg-confirm"), w = $(".wait"), t0 = Date.now();
     cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
     send({ a: "confirm", t: confToken }).then(function (j) {
+      if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); root.setAttribute("data-place", j.place); }
       var next = j.ok ? "confirmed" : j.error === "token" ? "expired" : "";
       if (!next) throw new Error("server");
       /* vis overgangen rolig også når svaret kommer straks */
@@ -871,6 +892,23 @@ html.io .blk.in::before { transform:none }
     });
   }
   $("#c-again").addEventListener("click", confirmNow);
+
+  /* Tilbudet til de 1000 første. Tallet kommer fra databasen: aldri pyntet, og vises først når minst 50 har fått plass (OFFER i logic.ts).
+     Uten svar står bare teksten. Oppdateres hvert minutt mens siden er synlig, så tallet går ned når noen melder seg på. */
+  function fmt(n) { return lang === "nb" ? String(n) : n.toLocaleString("en-US"); }
+  function offer() {
+    if (d.hidden) return;
+    fetch(FN + "?a=offer", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || typeof j.open !== "boolean") return;
+      if (!j.open) { root.setAttribute("data-offer", "full"); $("#left").hidden = true; return; }
+      if (typeof j.left !== "number") return;
+      var b = $("#left-b"), first = $("#left").hidden;
+      $("#left-n").textContent = fmt(j.left);
+      if (first) { b.style.transform = "scaleX(1)"; $("#left").hidden = false; void b.offsetWidth; }
+      b.style.transform = "scaleX(" + j.left / 1000 + ")";
+    }).catch(function () {});
+  }
+  offer(); setInterval(offer, 60000); d.addEventListener("visibilitychange", offer);
 
   /* Avmelding: knappen bekrefter, så lenkeskannere i e-postprogrammer ikke melder folk av ved et uhell */
   var ub = $("#unsub-go"), um = $("#msg-unsub"), ubox = $("#unsubscribe");
