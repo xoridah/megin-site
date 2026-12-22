@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-QC7/a1hI/dHuifL/IME8JhZPh8uX9KyF5sAh14zQdRs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-D81rOwsi4usGJCDGAqre5/sIyGuk1yZhyDklaCuS0aE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -206,13 +206,30 @@ h1 .soft { color:var(--ink3) }
 .o-off, html[data-offer="full"] .o-on, .p-yes, html[data-place] .p-no { display:none }
 html[data-offer="full"] .o-off { display:block }
 html[data-place] p.p-yes { display:block } html[data-place] span.p-yes { display:inline }
-.left { margin-top:24px; display:grid; gap:10px; max-width:360px }
-.left[hidden] { display:none }
-.left p { margin:0; font:600 15px/1.2 "Archivo", sans-serif; color:var(--ink2) }
-.left b { color:var(--ink); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums }
-.left > i { display:block; height:4px; border-radius:2px; background:var(--track); overflow:hidden }
-.left > i > i { display:block; height:100%; border-radius:2px; background:var(--signal); transform-origin:left; transition:transform .9s var(--ease) }
-html:not([data-state="idle"]):not([data-state="expired"]) .left { display:none }
+/* Kortet: tilbudet til de 1000 første, tegnet som et medlemskort. Rillene er en vektskive. Svart i begge drakter, som et ekte kort.
+   Før påmelding: hvor mange plasser som er igjen. Etter bekreftelse: ditt eget nummer. */
+.kort { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; max-width:420px; aspect-ratio:1.66; margin:28px 0 0; padding:22px 24px; border-radius:22px; color:#f5f5f7;
+  background:radial-gradient(120% 130% at 100% 100%, rgba(255,90,31,.55), rgba(255,90,31,.12) 34%, transparent 58%), linear-gradient(145deg, #26262b, #121214 45%, #0b0b0d);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.07), 0 24px 50px -22px rgba(var(--sig), .4) }
+.rill { position:absolute; z-index:-1; right:-22%; bottom:-46%; width:78%; aspect-ratio:1 }
+.rill circle { fill:none; stroke:rgba(255,255,255,.13) }
+.k-top { display:flex; justify-content:space-between; align-items:center; gap:12px; font:600 13px/1 "Archivo", sans-serif; color:#b9bbc2 }
+.k-logo { height:22px; width:105px; flex:none }
+.kort .k-hva { margin:auto 0 0; max-width:10.5em; font:700 clamp(25px, 7.8vw, 32px)/1.02 "Archivo Wide", "Archivo", sans-serif; letter-spacing:-.035em; text-wrap:balance; color:#f5f5f7 }
+.k-hva small { display:block; margin-bottom:7px; font:600 15px/1.2 "Archivo", sans-serif; letter-spacing:0; color:#b9bbc2 }
+.k-bunn { margin-top:18px; display:flex; justify-content:space-between; align-items:center; font:600 14px/1 "Archivo", sans-serif; color:#d9dade; font-variant-numeric:tabular-nums }
+.k-bunn b { font-weight:700; color:#fff }
+.k-nr { display:inline-flex; align-items:center; gap:.35em; color:#fff }
+.k-nr i { width:34px; height:2px; border-radius:1px; background:currentColor; opacity:.55 }   /* tom linje: her kommer nummeret ditt */
+@media (max-width:359px) { .kort { padding:18px 20px; aspect-ratio:1.5 } .kort .k-hva { font-size:24px } }
+@media (min-width:900px) { .kort { max-width:560px; aspect-ratio:auto; height:188px; padding:24px 28px } .kort .k-hva { max-width:none } .rill { width:58%; right:-14%; bottom:-78% }
+  h1 { font-size:clamp(2.75rem, min(5.3vw, 7.4vh), 4.25rem) } .join { margin-top:24px } }
+.k-mitt { display:none }
+html[data-state="confirmed"][data-place] .k-mitt { display:flex; animation:kort .9s var(--ease) both }
+@keyframes kort { from { opacity:0; transform:perspective(900px) rotateX(26deg) translateY(28px) scale(.94) } }
+html[data-state="confirmed"][data-place] #confirmed { margin-top:20px }
+html:not([data-state="idle"]):not([data-state="expired"]) #tilbud { display:none }
+html:not(.js) body:has(.panel:target) #tilbud { display:none }
 .panel .num { font-variant-numeric:tabular-nums }
 .join { margin-top:32px }
 .field { position:relative; display:grid; gap:12px }
@@ -530,15 +547,21 @@ html.io .blk.in::before { transform:none }
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="megin-logo" viewBox="-10 -23.6 5022.4 1047.3" overflow="visible"><g><path fill="#f5f5f7" d="M50 0H272.73A50 50 0 0 1 322.73 50V144.22L681.82 494.89L1040.91 144.22V50A50 50 0 0 1 1090.91 0H1313.64A50 50 0 0 1 1363.64 50V950A50 50 0 0 1 1313.64 1000H1090.91A50 50 0 0 1 1040.91 950V662.97L681.82 1013.64L322.73 662.97V950A50 50 0 0 1 272.73 1000H50A50 50 0 0 1 0 950V50A50 50 0 0 1 50 0Z"/></g>
+      <g><circle fill="#ff5a1f" cx="681.82" cy="145.45" r="159.09"/></g>
+      <path fill="#f5f5f7" transform="translate(1783.64 250)" d="M157 273l-2 -112l6 0l17 55l20 57l81 219l149 0l86 -232l31 -99l6 0l-2 105l0 226l167 0l0 -484l-255 0l-69 198l-28 93l-5 0l-25 -89l-71 -202l-263 0l0 484l157 0zM1399 374l-352 0l0 -71l299 0l0 -111l-299 0l0 -66l346 0l0 -118l-514 0l0 484l520 0zM1804 500l34 -1l32 -4l27 -4l29 -7l23 -8l26 -11l23 -13l22 -15l15 55l95 0l0 -270l-315 0l0 97l151 0l-1 11l-3 9l-6 9l-10 8l-13 8l-14 6l-17 5l-19 3l-20 3l-21 1l-40 0l-19 -2l-17 -3l-16 -4l-11 -5l-14 -6l-9 -6l-11 -9l-7 -7l-6 -9l-7 -12l-4 -10l-4 -15l-4 -25l1 -42l4 -24l4 -12l5 -10l7 -10l6 -8l9 -9l11 -8l9 -6l13 -6l26 -9l17 -4l17 -2l39 -2l36 3l30 6l13 5l12 5l11 6l9 8l7 8l4 8l3 8l1 9l163 0l-2 -22l-4 -21l-8 -19l-10 -18l-13 -17l-17 -17l-21 -15l-24 -14l-30 -13l-33 -10l-36 -8l-42 -6l-40 -3l-46 0l-40 3l-45 7l-34 8l-32 10l-29 13l-27 15l-23 18l-20 20l-17 22l-11 20l-7 16l-6 16l-5 18l-3 18l-2 19l-1 20l1 38l5 37l4 18l5 16l6 16l7 15l8 14l10 13l15 17l12 11l13 10l14 9l15 8l32 14l27 8l40 8l44 4zM2286 8l0 484l167 0l0 -484zM2779 492l-1 -250l7 0l46 42l243 208l145 0l0 -484l-158 0l1 249l-7 0l-44 -40l-243 -209l-147 0l0 484z"/></symbol></svg>
 <main id="main">
 <section class="intro" aria-labelledby="h1">
   <div class="hero">
     <p class="status"><span class="dot" aria-hidden="true"></span><span lang="en">Coming to iPhone</span><span lang="nb">Kommer til iPhone</span></p>
 
     <h1 id="h1"><span lang="en">Strength training and food, <span class="soft">in&nbsp;one&nbsp;app.</span></span><span lang="nb">Styrketrening og mat, <span class="soft">i&nbsp;én&nbsp;app.</span></span></h1>
-    <p class="lede o-on"><span lang="en">The first 1,000 on the waitlist get <b>3&nbsp;months of Premium free</b> when the app launches.</span><span lang="nb">De første 1000 på ventelisten får <b>3&nbsp;måneder Premium gratis</b> når appen kommer.</span></p>
+    <div class="kort o-on" id="tilbud"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
+      <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
+      <p class="k-hva"><small><span lang="en">When the app launches</span><span lang="nb">Når appen kommer</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
+      <div class="k-bunn"><span><b id="left-n" lang="en">1,000</b><b id="left-nb" lang="nb">1000</b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span><span class="k-nr" aria-hidden="true"><span lang="en">No.</span><span lang="nb">Nr.</span> <i></i></span></div>
+    </div>
     <p class="lede o-off"><span lang="en">Hear when it launches, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når appen kommer, og mulighet til å prøve betaen først.</span></p>
-    <div class="left" id="left" hidden><p><b id="left-n"></b> <span lang="en">of 1,000 spots left</span><span lang="nb">av 1000 plasser igjen</span></p><i aria-hidden="true"><i id="left-b"></i></i></div>
 
     <div id="expired" class="panel exp" tabindex="-1" aria-labelledby="h-exp">
       <h2 id="h-exp"><span lang="en">This link has expired</span><span lang="nb">Lenken er utløpt</span></h2>
@@ -582,9 +605,14 @@ html.io .blk.in::before { transform:none }
       <div class="act" id="c-act" hidden><button type="button" class="btn2" id="c-again"><span lang="en">Try again</span><span lang="nb">Prøv igjen</span></button></div>
     </div>
 
+    <div class="kort k-mitt" id="mitt"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
+      <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
+      <p class="k-hva"><small><span lang="en">When the app launches</span><span lang="nb">Når appen kommer</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
+      <div class="k-bunn"><span><span lang="en">Your spot</span><span lang="nb">Din plass</span></span><span class="k-nr"><span lang="en">No.</span><span lang="nb">Nr.</span> <span class="num4"></span></span></div>
+    </div>
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
       <h2 id="h-conf"><span class="p-no"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></span><span class="p-yes"><span lang="en">You’re number <span class="num"></span></span><span lang="nb">Du er nummer <span class="num"></span></span></span></h2>
-      <p class="won p-yes"><span lang="en">3 months of Premium is yours. We’ll email you the code when the app launches.</span><span lang="nb">3 måneder Premium er ditt. Koden kommer på e-post når appen er ute.</span></p>
+      <p class="won p-yes"><span lang="en">The code comes by email when the app is out.</span><span lang="nb">Koden kommer på <span class="nw">e-post</span> når appen er ute.</span></p>
       <p class="p-no"><span lang="en">Thanks for joining early. You’ll hear from us when the beta opens and when the app launches. The beta has a limited number of spots.</span><span lang="nb">Takk for at du er tidlig ute. Du hører fra oss når betaen åpner og når appen kommer. Betaen har et begrenset antall plasser.</span></p>
       <ol class="steps">
         <li class="done"><span lang="en">Email confirmed</span><span lang="nb">E-posten er bekreftet</span></li>
@@ -773,7 +801,7 @@ html.io .blk.in::before { transform:none }
   function seen(e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > -80 && r.top < innerHeight + 80; }
   function swap(l) {
     if (calm.matches || !d.body.animate || l === lang) { setLang(l, true); return; }
-    var parts = $$(".status, h1, .lede, .join, .panel, .device, .blk, footer").filter(function (e) { return e.getClientRects().length; });
+    var parts = $$(".status, h1, .kort, .lede, .join, .panel, .device, .blk, footer").filter(function (e) { return e.getClientRects().length; });
     var from = parts.map(function (e) { return e.getBoundingClientRect().top; });
     moves.forEach(function (m) { m.cancel(); }); moves = [];
     setLang(l, true);
@@ -881,7 +909,7 @@ html.io .blk.in::before { transform:none }
     var cm = $("#msg-confirm"), w = $(".wait"), t0 = Date.now();
     cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
     send({ a: "confirm", t: confToken }).then(function (j) {
-      if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); root.setAttribute("data-place", j.place); }
+      if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); $(".num4").textContent = ("000" + j.place).slice(-4); root.setAttribute("data-place", j.place); }
       var next = j.ok ? "confirmed" : j.error === "token" ? "expired" : "";
       if (!next) throw new Error("server");
       /* vis overgangen rolig også når svaret kommer straks */
@@ -893,19 +921,18 @@ html.io .blk.in::before { transform:none }
   }
   $("#c-again").addEventListener("click", confirmNow);
 
-  /* Tilbudet til de 1000 første. Tallet kommer fra databasen: aldri pyntet, og vises først når minst 50 har fått plass (OFFER i logic.ts).
+  /* Tilbudet til de 1000 første. Tallet kommer fra databasen og er alltid sant (OFFER i logic.ts).
      Uten svar står bare teksten. Oppdateres hvert minutt mens siden er synlig, så tallet går ned når noen melder seg på. */
   function fmt(n) { return lang === "nb" ? String(n) : n.toLocaleString("en-US"); }
   function offer() {
     if (d.hidden) return;
     fetch(FN + "?a=offer", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || typeof j.open !== "boolean") return;
-      if (!j.open) { root.setAttribute("data-offer", "full"); $("#left").hidden = true; return; }
+      if (!j.open) { root.setAttribute("data-offer", "full"); return; }
+      /* 900+, 800+ … og det nøyaktige tallet når det er under 100 igjen */
       if (typeof j.left !== "number") return;
-      var b = $("#left-b"), first = $("#left").hidden;
-      $("#left-n").textContent = fmt(j.left);
-      if (first) { b.style.transform = "scaleX(1)"; $("#left").hidden = false; void b.offsetWidth; }
-      b.style.transform = "scaleX(" + j.left / 1000 + ")";
+      $("#left-n").textContent = j.left.toLocaleString("en-US") + (j.plus ? "+" : "");
+      $("#left-nb").textContent = j.left + (j.plus ? "+" : "");
     }).catch(function () {});
   }
   offer(); setInterval(offer, 60000); d.addEventListener("visibilitychange", offer);
