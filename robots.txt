@@ -3,5 +3,6 @@ Allow: /
 Disallow: /tt/
 Disallow: /ig/
 Disallow: /r/
+Disallow: /ok/
 
 Sitemap: https://meginapp.com/sitemap.xml
