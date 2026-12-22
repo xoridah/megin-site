@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-01XPLRN+/av9jAwmIneAJovo7Yb82ZcMU7R9SZVsZDQ='; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3YGvZ4RljhkrETkJ35kR+BI0w+rNfMic+jBP4VZqKE8='; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
@@ -23,10 +23,10 @@ a { color:inherit }
 <div id="m"><div class="s" role="status" aria-label="Megin"></div></div>
 <noscript><p>Turn on JavaScript to confirm your email.<br>Slå på JavaScript for å bekrefte e-posten.</p></noscript>
 <script>
-/* Lenken fra bekreftelsen: sender videre til funksjonen, som bekrefter og sender tilbake til /#confirmed. */
+/* Lenker fra e-poster sendt 22.12.2026: forsiden bekrefter selv nå. */
 (function () {
   var q = new URLSearchParams(location.search), t = q.get("t") || "";
-  if (/^[\w-]+\.[\w-]+$/.test(t)) location.replace("https://rogbwlmngjofojlubqip.supabase.co/functions/v1/waitlist?a=confirm&t=" + t);
+  if (/^[\w-]+\.[\w-]+$/.test(t)) location.replace("/?l=" + (q.get("l") === "nb" ? "nb" : "en") + "&c=" + t + "#confirm");
   else location.replace("/#expired");
 })();
 </script>
