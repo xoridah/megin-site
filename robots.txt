@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tt/
+Disallow: /ig/
+Disallow: /r/
+
+Sitemap: https://meginapp.com/sitemap.xml
