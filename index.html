@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-j9ciS3rDCSfCLAtuqox9rKJSOUP5J9oWSPGWVT+jTgc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-uHZHIhS50APX8qhjB0XswFkwvRg28fg2v2JFie7lgVo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -241,6 +241,8 @@ h1 .soft { color:var(--ink3) }
 /* ── Tilstander etter innsending ── */
 .panel { display:none; margin-top:32px; padding:24px; border-radius:20px; background:var(--card); box-shadow:var(--card-sh); max-width:520px }
 .panel h2 { display:flex; align-items:center; gap:12px; margin:0 0 8px; font:700 20px/1.25 "Archivo", sans-serif; letter-spacing:-.01em }
+.wait { width:20px; height:20px; flex:none; border-radius:50%; border:2.5px solid var(--line2); border-top-color:var(--signal); animation:spin .8s linear infinite }
+.wait.off { display:none }
 .panel p { margin:0; color:var(--ink2); font-size:15px; line-height:1.5 }
 .panel p + p { margin-top:8px }
 .panel b { color:var(--ink); font-weight:600; word-break:break-all }
@@ -266,14 +268,14 @@ h1 .soft { color:var(--ink3) }
 .btn2 svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 .btn2[hidden] { display:none }
 
-html[data-state="sent"] #sent, html[data-state="confirmed"] #confirmed, html[data-state="unsubscribe"] #unsubscribe,
+html[data-state="sent"] #sent, html[data-state="confirm"] #confirm, html[data-state="confirmed"] #confirmed, html[data-state="unsubscribe"] #unsubscribe,
 html[data-state="unsubscribed"] #unsubscribed, html[data-state="expired"] #expired { display:block; animation:rise .7s var(--ease) both }
-html[data-state="sent"] .join, html[data-state="confirmed"] .join, html[data-state="unsubscribe"] .join, html[data-state="unsubscribed"] .join { display:none }
+html[data-state="sent"] .join, html[data-state="confirm"] .join, html[data-state="confirmed"] .join, html[data-state="unsubscribe"] .join, html[data-state="unsubscribed"] .join { display:none }
 /* uten JavaScript: skjemaet sender til funksjonen, som sender tilbake til /#sent osv. */
 html:not(.js) #sent:target, html:not(.js) #confirmed:target, html:not(.js) #unsubscribed:target, html:not(.js) #expired:target { display:block }
 html:not(.js) body:has(.panel:target) .join { display:none }
 /* «Meld deg på, så får du …» passer bare før påmeldingen */
-html[data-state="sent"] .lede, html[data-state="confirmed"] .lede, html[data-state="unsubscribe"] .lede, html[data-state="unsubscribed"] .lede,
+html[data-state="sent"] .lede, html[data-state="confirm"] .lede, html[data-state="confirmed"] .lede, html[data-state="unsubscribe"] .lede, html[data-state="unsubscribed"] .lede,
 html:not(.js) body:has(.panel:target:not(#expired)) .lede { display:none }
 html:not(.js) .lang { display:none }
 
@@ -356,7 +358,7 @@ html.has-film .screen video { display:block }
 .end .soft { color:var(--ink3) }
 .end .btn { position:static; display:inline-flex; align-items:center; text-decoration:none; height:56px }
 @media (min-width:900px) { .end { grid-template-columns:1fr auto; align-items:end; gap:32px; padding:88px 0 64px } .end .btn { height:60px; padding:0 30px; margin-bottom:6px } }
-html[data-state="sent"] .end, html[data-state="confirmed"] .end, html[data-state="unsubscribe"] .end, html[data-state="unsubscribed"] .end,
+html[data-state="sent"] .end, html[data-state="confirm"] .end, html[data-state="confirmed"] .end, html[data-state="unsubscribe"] .end, html[data-state="unsubscribed"] .end,
 html:not(.js) body:has(.panel:target:not(#expired)) .end { display:none }
 
 /* ── Bunn ── */
@@ -405,7 +407,7 @@ html.vt .device { view-transition-name:stage }
 html.vt .status { view-transition-name:status }
 html.vt h1 { view-transition-name:h1 }
 html.vt .lede { view-transition-name:lede }
-html.vt .join, html.vt #sent, html.vt #confirmed, html.vt #unsubscribe, html.vt #unsubscribed { view-transition-name:card }
+html.vt .join, html.vt #sent, html.vt #confirm, html.vt #confirmed, html.vt #unsubscribe, html.vt #unsubscribed { view-transition-name:card }
 html.vt #expired { view-transition-name:exp }
 html.vt .more { view-transition-name:more }
 html.vtd .panel { animation:none }
@@ -558,6 +560,13 @@ html.io .blk.in::before { transform:none }
       <div class="act"><button type="button" class="link" data-go="idle"><span lang="en">Use a different email</span><span lang="nb">Bruk en annen e-post</span></button></div>
     </div>
 
+    <div id="confirm" class="panel" tabindex="-1" aria-labelledby="h-cing" aria-busy="true">
+      <h2 id="h-cing"><span class="wait" aria-hidden="true"></span><span><span lang="en">Confirming your email</span><span lang="nb">Bekrefter e-posten din</span></span></h2>
+      <p id="c-info"><span lang="en">This takes a second.</span><span lang="nb">Det tar et øyeblikk.</span></p>
+      <p class="msg" id="msg-confirm" role="alert" aria-live="assertive"></p>
+      <div class="act" id="c-act" hidden><button type="button" class="btn2" id="c-again"><span lang="en">Try again</span><span lang="nb">Prøv igjen</span></button></div>
+    </div>
+
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
       <h2 id="h-conf"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></h2>
       <p><span lang="en">Thanks for joining early. You’ll hear from us when the beta opens and when the app launches. The beta has a limited number of spots.</span><span lang="nb">Takk for at du er tidlig ute. Du hører fra oss når betaen åpner og når appen kommer. Betaen har et begrenset antall plasser.</span></p>
@@ -667,7 +676,7 @@ html.io .blk.in::before { transform:none }
   var $ = function (s, el) { return (el || d).querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
 
-  /* Språk: lagret valg, ellers nettleserens (norsk for nb/nn/no), ellers engelsk. ?l=nb fra e-postlenkene vinner. */
+  /* Språk: lagret valg, ellers norsk tidssone, ellers nettleserens (norsk for nb/nn/no), ellers engelsk. ?l=nb fra e-postlenkene vinner. */
   var T = {
     en: { title: "Megin – Strength training and food, in one app", ph: "you@email.com",
       empty: "Enter your email address.", invalid: "Enter a valid email address, like name@example.com.", mean: "Did you mean ",
@@ -688,6 +697,8 @@ html.io .blk.in::before { transform:none }
   function guess() {
     var q = params.get("l"); if (q === "nb" || q === "en") return q;
     var s = store("megin-lang"); if (s === "nb" || s === "en") return s;
+    /* Mange i Norge har telefonen på engelsk: står klokka på norsk tid, får de norsk. Knappen øverst bytter når som helst. */
+    try { if (/^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return "nb"; } catch (e) {}
     var L = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
     for (var i = 0; i < L.length; i++) {
       var c = String(L[i]).toLowerCase().slice(0, 2);
@@ -784,9 +795,10 @@ html.io .blk.in::before { transform:none }
   $$("[data-go]").forEach(function (b) { b.addEventListener("click", function () { clearErr(); setState(b.getAttribute("data-go"), true); }); });
 
   /* Lenker fra e-postene kommer tilbake hit som /#confirmed, /#expired, /?u=…#unsubscribe osv. */
-  var unsubToken = params.get("u");
+  var unsubToken = params.get("u"), confToken = params.get("c");
   var h = location.hash.replace("#", "");
-  if (["sent", "confirmed", "unsubscribe", "unsubscribed", "expired"].indexOf(h) > -1) setState(h === "unsubscribe" && !unsubToken ? "idle" : h, false);
+  if (confToken) h = "confirm"; else if (h === "confirm") h = "";
+  if (["sent", "confirm", "confirmed", "unsubscribe", "unsubscribed", "expired"].indexOf(h) > -1) setState(h === "unsubscribe" && !unsubToken ? "idle" : h, false);
   if (location.search || location.hash) history.replaceState(null, "", location.pathname);
   if (h === "confirmed") setTimeout(function () { rep(); }, 1900);   /* bekreftet fra e-posten: M-en tar ett løft */
 
@@ -843,6 +855,22 @@ html.io .blk.in::before { transform:none }
       .catch(function () { showErr("net"); })
       .then(function () { busy = false; form.classList.remove("busy"); form.removeAttribute("aria-busy"); $(".btn", form).disabled = false; });
   });
+
+  /* Bekreftelse: lenken i e-posten åpner denne siden, og siden spør funksjonen i bakgrunnen. Ingen omvei om en annen adresse. */
+  function confirmNow() {
+    var cm = $("#msg-confirm"), w = $(".wait"), t0 = Date.now();
+    cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
+    send({ a: "confirm", t: confToken }).then(function (j) {
+      var next = j.ok ? "confirmed" : j.error === "token" ? "expired" : "";
+      if (!next) throw new Error("server");
+      /* vis overgangen rolig også når svaret kommer straks */
+      setTimeout(function () { confToken = null; setState(next, true, j.ok ? rep : null); }, Math.max(0, 900 - (Date.now() - t0)));
+    }).catch(function (e) {
+      w.classList.add("off"); $("#c-info").hidden = true; $("#c-act").hidden = false;
+      cm.textContent = T[lang][e && e.message === "server" ? "server" : "net"];
+    });
+  }
+  $("#c-again").addEventListener("click", confirmNow);
 
   /* Avmelding: knappen bekrefter, så lenkeskannere i e-postprogrammer ikke melder folk av ved et uhell */
   var ub = $("#unsub-go"), um = $("#msg-unsub"), ubox = $("#unsubscribe");
@@ -909,6 +937,7 @@ html.io .blk.in::before { transform:none }
   }
 
   setLang(guess(), false);
+  if (confToken) confirmNow();
 })();
 </script>
 </body>
