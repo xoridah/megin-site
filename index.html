@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-D81rOwsi4usGJCDGAqre5/sIyGuk1yZhyDklaCuS0aE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-GyF49GSHjrZ0ZCMBog4IspF/P130NdTsADOAaYnRYaE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -141,6 +141,7 @@ a, button, input { touch-action:manipulation }
 /* ── Ramme ── */
 .top, .intro, .more, footer { position:relative; z-index:1; width:100%; max-width:1200px; margin:0 auto; padding-left:var(--side); padding-right:max(24px, env(safe-area-inset-right, 0px)) }
 .top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:max(20px, env(safe-area-inset-top, 0px)); padding-bottom:8px }
+[hidden] { display:none !important }
 .logo { display:flex; align-items:center; min-height:44px; line-height:0; text-decoration:none; border-radius:6px }
 .logo svg { display:block; width:156px; height:auto; overflow:visible }
 .logo .body, .logo .word { fill:var(--ink) }
@@ -219,6 +220,7 @@ html[data-place] p.p-yes { display:block } html[data-place] span.p-yes { display
 .k-hva small { display:block; margin-bottom:7px; font:600 15px/1.2 "Archivo", sans-serif; letter-spacing:0; color:#b9bbc2 }
 .k-bunn { margin-top:18px; display:flex; justify-content:space-between; align-items:center; font:600 14px/1 "Archivo", sans-serif; color:#d9dade; font-variant-numeric:tabular-nums }
 .k-bunn b { font-weight:700; color:#fff }
+#left .l1, #left.on .l0 { display:none } #left.on .l1 { display:inline }
 .k-nr { display:inline-flex; align-items:center; gap:.35em; color:#fff }
 .k-nr i { width:34px; height:2px; border-radius:1px; background:currentColor; opacity:.55 }   /* tom linje: her kommer nummeret ditt */
 @media (max-width:359px) { .kort { padding:18px 20px; aspect-ratio:1.5 } .kort .k-hva { font-size:24px } }
@@ -275,7 +277,7 @@ html:not(.js) body:has(.panel:target) #tilbud { display:none }
 .wait.off { display:none }
 .panel p { margin:0; color:var(--ink2); font-size:15px; line-height:1.5 }
 .panel p + p { margin-top:8px }
-.panel b { color:var(--ink); font-weight:600; word-break:break-all }
+.panel b { color:var(--ink); font-weight:600; overflow-wrap:anywhere }
 .panel .act { margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center }
 .panel .btn { position:static; height:50px }
 .link { appearance:none; border:0; padding:0; min-height:44px; background:none; color:var(--ink); font:600 15px/1.2 "Archivo", sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
@@ -417,6 +419,12 @@ footer p { margin:0; min-height:44px; display:flex; align-items:center }
 .status { animation:rise .85s var(--ease) .66s both }
 h1 { animation:rise .85s var(--ease) .74s both }
 .lede { animation:rise .85s var(--ease) .82s both }
+/* kortet reiser seg som et kort man holder fram, og et lys glir over det én gang */
+#tilbud { animation:kort 1.05s var(--ease) .8s both }
+.kort::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transform:translateX(-70%);
+  background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.13) 50%, transparent 62%); animation:skinn 1.2s cubic-bezier(.4,0,.2,1) 1.35s }
+.k-mitt::after { animation-delay:.55s }
+@keyframes skinn { 0% { opacity:0; transform:translateX(-70%) } 25% { opacity:1 } 100% { opacity:0; transform:translateX(70%) } }
 .join, html.js .panel { animation:rise .85s var(--ease) .9s both }
 .fine { animation:rise .85s var(--ease) .98s both }
 footer { animation:fade .9s ease-out 1.05s both }
@@ -437,10 +445,11 @@ html.vt .device { view-transition-name:stage }
 html.vt .status { view-transition-name:status }
 html.vt h1 { view-transition-name:h1 }
 html.vt .lede { view-transition-name:lede }
+html.vt #tilbud, html.vt .k-mitt { view-transition-name:offer }
 html.vt .join, html.vt #sent, html.vt #confirm, html.vt #confirmed, html.vt #unsubscribe, html.vt #unsubscribed { view-transition-name:card }
 html.vt #expired { view-transition-name:exp }
 html.vt .more { view-transition-name:more }
-html.vtd .panel { animation:none }
+html.vtd .panel, html.vtd #tilbud { animation:none }
 ::view-transition-old(root) { display:none }
 ::view-transition-new(root) { animation:none }
 ::view-transition-group(*) { animation-duration:.6s; animation-timing-function:cubic-bezier(.16,1,.3,1) }
@@ -559,7 +568,7 @@ html.io .blk.in::before { transform:none }
     <div class="kort o-on" id="tilbud"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
       <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
       <p class="k-hva"><small><span lang="en">When the app launches</span><span lang="nb">Når appen kommer</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
-      <div class="k-bunn"><span><b id="left-n" lang="en">1,000</b><b id="left-nb" lang="nb">1000</b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span><span class="k-nr" aria-hidden="true"><span lang="en">No.</span><span lang="nb">Nr.</span> <i></i></span></div>
+      <div class="k-bunn"><span id="left"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b id="left-n" lang="en"></b><b id="left-nb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span><span class="k-nr" aria-hidden="true"><span lang="en">No.</span><span lang="nb">Nr.</span> <i></i></span></div>
     </div>
     <p class="lede o-off"><span lang="en">Hear when it launches, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når appen kommer, og mulighet til å prøve betaen først.</span></p>
 
@@ -588,7 +597,7 @@ html.io .blk.in::before { transform:none }
 
     <div id="sent" class="panel" tabindex="-1" aria-labelledby="h-sent2">
       <h2 id="h-sent2"><span lang="en">Check your inbox</span><span lang="nb">Sjekk e-posten din</span></h2>
-      <p><span lang="en">We sent a link to <b class="who">your email</b>. Tap it to confirm, and you’re on the list.</span><span lang="nb">Vi har sendt en lenke til <b class="who">e-posten din</b>. Trykk på den for å bekrefte, så står du på listen.</span></p>
+      <p><span lang="en">We sent a link to <b class="who">your email</b>. Tap it to get your number.</span><span lang="nb">Vi har sendt en lenke til <b class="who">e-posten din</b>. Trykk på den, så får du nummeret ditt.</span></p>
       <ol class="steps">
         <li class="now"><span lang="en">Confirm your email</span><span lang="nb">Bekreft e-posten</span></li>
         <li><span lang="en">Word when the beta opens</span><span lang="nb">Beskjed når betaen åpner</span></li>
@@ -612,7 +621,7 @@ html.io .blk.in::before { transform:none }
     </div>
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
       <h2 id="h-conf"><span class="p-no"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></span><span class="p-yes"><span lang="en">You’re number <span class="num"></span></span><span lang="nb">Du er nummer <span class="num"></span></span></span></h2>
-      <p class="won p-yes"><span lang="en">The code comes by email when the app is out.</span><span lang="nb">Koden kommer på <span class="nw">e-post</span> når appen er ute.</span></p>
+      <p class="won p-yes"><span lang="en">The code comes by email when the app is out. It stops by itself, and nothing is charged.</span><span lang="nb">Koden kommer på <span class="nw">e-post</span> når appen er ute. Den stopper av seg selv, og ingenting trekkes.</span></p>
       <p class="p-no"><span lang="en">Thanks for joining early. You’ll hear from us when the beta opens and when the app launches. The beta has a limited number of spots.</span><span lang="nb">Takk for at du er tidlig ute. Du hører fra oss når betaen åpner og når appen kommer. Betaen har et begrenset antall plasser.</span></p>
       <ol class="steps">
         <li class="done"><span lang="en">Email confirmed</span><span lang="nb">E-posten er bekreftet</span></li>
@@ -687,7 +696,7 @@ html.io .blk.in::before { transform:none }
       </div>
       <div class="rv o-on" style="--i:1">
         <dt><span lang="en">How do I get 3 months free?</span><span lang="nb">Hvordan får jeg 3 måneder gratis?</span></dt>
-        <dd><span lang="en">Join the waitlist and confirm your email. If you’re among the first 1,000, we email you a Premium code on launch day. One code per person, for iPhone.</span><span lang="nb">Meld deg på ventelisten og bekreft e-posten. Er du blant de 1000 første, får du en Premium-kode på <span class="nw">e-post</span> lanseringsdagen. Én kode per person, for iPhone.</span></dd>
+        <dd><span lang="en">Join the waitlist and confirm your email. If you’re among the first 1,000, we email you a Premium code on launch day. It stops by itself after 3 months, and nothing is charged. One code per person, for iPhone.</span><span lang="nb">Meld deg på ventelisten og bekreft e-posten. Er du blant de 1000 første, får du en Premium-kode på <span class="nw">e-post</span> lanseringsdagen. Den stopper av seg selv etter 3 måneder, og ingenting trekkes. Én kode per person, for iPhone.</span></dd>
       </div>
       <div class="rv" style="--i:2">
         <dt><span lang="en">What does it cost?</span><span lang="nb">Hva koster den?</span></dt>
@@ -729,12 +738,12 @@ html.io .blk.in::before { transform:none }
     en: { title: "Megin – Strength training and food, in one app", ph: "you@email.com",
       empty: "Enter your email address.", invalid: "Enter a valid email address, like name@example.com.", mean: "Did you mean ",
       rate: "Too many tries. Wait a few minutes and try again.", net: "Couldn’t connect. Check your connection and try again.",
-      server: "Something went wrong on our side. Try again in a moment.", gone: "This link isn’t valid anymore.", copied: "Link copied", share: "Megin: strength training and food in one app. Coming to iPhone.",
+      server: "Something went wrong on our side. Try again in a moment.", gone: "This link isn’t valid anymore.", copied: "Link copied", share: "Megin: strength training and food in one app. The first 1,000 on the waitlist get 3 months of Premium free.",
       alt: "The Megin app during a workout: goblet squat, first set logged and the rest timer running.", toLight: "Switch to light appearance", toDark: "Switch to dark appearance" },
     nb: { title: "Megin – Styrketrening og mat, i én app", ph: "deg@epost.no",
       empty: "Skriv inn e-postadressen din.", invalid: "Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no.", mean: "Mente du ",
       rate: "For mange forsøk. Vent noen minutter og prøv igjen.", net: "Fikk ikke kontakt. Sjekk nettet og prøv igjen.",
-      server: "Noe gikk galt hos oss. Prøv igjen om litt.", gone: "Denne lenken virker ikke lenger.", copied: "Lenken er kopiert", share: "Megin: styrketrening og mat i én app. Kommer til iPhone.",
+      server: "Noe gikk galt hos oss. Prøv igjen om litt.", gone: "Denne lenken virker ikke lenger.", copied: "Lenken er kopiert", share: "Megin: styrketrening og mat i én app. De første 1000 på ventelisten får 3 måneder Premium gratis.",
       alt: "Megin-appen midt i en økt: goblet-knebøy, første sett ført og pausen går.", toLight: "Bytt til lyst utseende", toDark: "Bytt til mørkt utseende" }
   };
   var params = new URLSearchParams(location.search);
@@ -830,13 +839,14 @@ html.io .blk.in::before { transform:none }
   function setState(s, focus, after) {
     var go = function () {
       root.setAttribute("data-state", s);
+      if (focus && s !== "idle") { if (d.activeElement && d.activeElement.blur) d.activeElement.blur(); window.scrollTo(0, 0); }
       if (focus && s !== "idle") d.getElementById(s).focus({ preventScroll: true });
       if (focus && s === "idle") $("#email").focus();
     };
     /* bytte fra et trykk: rolig overgang der nettleseren kan det (ikke ved redusert bevegelse) */
     if (focus && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       root.classList.add("vt", "vtd");
-      var done = function () { root.classList.remove("vt"); if (after) after(); };
+      var done = function () { root.classList.remove("vt"); if (s !== "idle" && window.scrollY > 0 && window.scrollY < innerHeight) window.scrollTo({ top: 0, behavior: "smooth" }); if (after) after(); };
       d.startViewTransition(go).finished.then(done, done);
     } else { go(); if (after) after(); }
   }
@@ -933,6 +943,7 @@ html.io .blk.in::before { transform:none }
       if (typeof j.left !== "number") return;
       $("#left-n").textContent = j.left.toLocaleString("en-US") + (j.plus ? "+" : "");
       $("#left-nb").textContent = j.left + (j.plus ? "+" : "");
+      $("#left").classList.add("on");
     }).catch(function () {});
   }
   offer(); setInterval(offer, 60000); d.addEventListener("visibilitychange", offer);
