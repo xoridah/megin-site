@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-GyF49GSHjrZ0ZCMBog4IspF/P130NdTsADOAaYnRYaE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-i8UOPIcG5EkKWj7xU96QnsPvFEjxLODuz8YjM4wPzxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin – Strength training and food, in one app</title>
 <meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
@@ -191,10 +191,6 @@ main { flex:1; width:100%; overflow-x:clip }
     min-height:calc(100vh - 168px); min-height:calc(100svh - 168px); padding-top:40px; padding-bottom:40px }
   .hero { display:block; min-height:0; padding:0 }
 }
-
-.status { display:inline-flex; align-self:flex-start; align-items:center; gap:8px; margin:0 0 20px; height:30px; padding:0 12px 0 10px; border-radius:999px;
-  background:var(--card); box-shadow:var(--card-sh); color:var(--ink2); font:600 13px/1 "Archivo", sans-serif; letter-spacing:.01em }
-.dot { width:8px; height:8px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 0 rgba(var(--sig), .5); flex:none }
 
 h1 { margin:0; font:700 clamp(2rem, 9.2vw, 4.25rem)/1.02 "Archivo Wide", "Archivo", sans-serif; letter-spacing:-.035em; text-wrap:balance }
 h1 .soft { color:var(--ink3) }
@@ -416,7 +412,6 @@ footer p { margin:0; min-height:44px; display:flex; align-items:center }
 .logo .word { animation:wipe .9s var(--ease) .42s both }
 /* teksten kommer når vekta har nådd toppen (ca. 0,75 s), så løftet og teksten blir én bevegelse */
 .lang, .theme { animation:fade .8s ease-out .8s both }
-.status { animation:rise .85s var(--ease) .66s both }
 h1 { animation:rise .85s var(--ease) .74s both }
 .lede { animation:rise .85s var(--ease) .82s both }
 /* kortet reiser seg som et kort man holder fram, og et lys glir over det én gang */
@@ -428,8 +423,6 @@ h1 { animation:rise .85s var(--ease) .74s both }
 .join, html.js .panel { animation:rise .85s var(--ease) .9s both }
 .fine { animation:rise .85s var(--ease) .98s both }
 footer { animation:fade .9s ease-out 1.05s both }
-/* statusprikken pulserer to ganger og blir så stille: ingen bevegelse som går i det uendelige */
-.dot { animation:pulse 2.4s ease-in-out 2.2s 2 }
 
 /* ── Bekreftelse: ett «løft» når påmeldingen er sendt. Prikken senkes til brystet, presses opp og lander med en ring og en glød. ── */
 html.rep .rd { animation:rep 1.25s both }
@@ -442,7 +435,6 @@ html.rep .halo .flash { animation:flash 1.4s ease-out .66s }
    skjemaet glir over i kortet, overskriften og merket glir rolig til ny plass, ingressen tones ut.
    Navnene settes bare mens overgangen pågår (klassen .vt fra skriptet). ── */
 html.vt .device { view-transition-name:stage }
-html.vt .status { view-transition-name:status }
 html.vt h1 { view-transition-name:h1 }
 html.vt .lede { view-transition-name:lede }
 html.vt #tilbud, html.vt .k-mitt { view-transition-name:offer }
@@ -456,8 +448,8 @@ html.vtd .panel, html.vtd #tilbud { animation:none }
 ::view-transition-old(*) { animation:vt-out .16s ease-in both }
 ::view-transition-new(*) { animation:vt-in .45s cubic-bezier(.16,1,.3,1) .1s both }
 /* det som bare flytter seg, glir uten å tones */
-::view-transition-old(stage), ::view-transition-old(status), ::view-transition-old(h1), ::view-transition-old(more) { display:none }
-::view-transition-new(stage), ::view-transition-new(status), ::view-transition-new(h1), ::view-transition-new(more) { animation:none }
+::view-transition-old(stage), ::view-transition-old(h1), ::view-transition-old(more) { display:none }
+::view-transition-new(stage), ::view-transition-new(h1), ::view-transition-new(more) { animation:none }
 @keyframes vt-out { to { opacity:0 } }
 @keyframes vt-in { from { opacity:0 } }
 
@@ -479,7 +471,7 @@ html.io .blk.in::before { transform:none }
   html.tt .screen .sw { transition:opacity .3s cubic-bezier(.6,0,.4,1) !important }
 }
 
-@media (max-height:640px) { .hero { padding-top:16px; padding-bottom:24px } .status { margin-bottom:14px } .join { margin-top:24px } }
+@media (max-height:640px) { .hero { padding-top:16px; padding-bottom:24px } .join { margin-top:24px } }
 
 @keyframes stand {
   0% { transform:scaleY(.56); opacity:0; animation-timing-function:cubic-bezier(.5,0,.2,1) }
@@ -517,7 +509,6 @@ html.io .blk.in::before { transform:none }
 @keyframes wipe { from { clip-path:inset(0 100% 0 0); opacity:.2 } to { clip-path:inset(0 0 0 0); opacity:1 } }
 @keyframes rise { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
 @keyframes fade { from { opacity:0 } to { opacity:1 } }
-@keyframes pulse { 0%, 100% { box-shadow:0 0 0 0 rgba(var(--sig), .45) } 60% { box-shadow:0 0 0 7px rgba(var(--sig), 0) } }
 @keyframes spin { to { transform:rotate(360deg) } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -562,15 +553,13 @@ html.io .blk.in::before { transform:none }
 <main id="main">
 <section class="intro" aria-labelledby="h1">
   <div class="hero">
-    <p class="status"><span class="dot" aria-hidden="true"></span><span lang="en">Coming to iPhone</span><span lang="nb">Kommer til iPhone</span></p>
-
     <h1 id="h1"><span lang="en">Strength training and food, <span class="soft">in&nbsp;one&nbsp;app.</span></span><span lang="nb">Styrketrening og mat, <span class="soft">i&nbsp;én&nbsp;app.</span></span></h1>
     <div class="kort o-on" id="tilbud"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
       <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
-      <p class="k-hva"><small><span lang="en">When the app launches</span><span lang="nb">Når appen kommer</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
+      <p class="k-hva"><small><span lang="en">When Megin comes to iPhone</span><span lang="nb">Når Megin kommer til iPhone</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
       <div class="k-bunn"><span id="left"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b id="left-n" lang="en"></b><b id="left-nb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span><span class="k-nr" aria-hidden="true"><span lang="en">No.</span><span lang="nb">Nr.</span> <i></i></span></div>
     </div>
-    <p class="lede o-off"><span lang="en">Hear when it launches, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når appen kommer, og mulighet til å prøve betaen først.</span></p>
+    <p class="lede o-off"><span lang="en">Hear when it comes to iPhone, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når den kommer til iPhone, og mulighet til å prøve betaen først.</span></p>
 
     <div id="expired" class="panel exp" tabindex="-1" aria-labelledby="h-exp">
       <h2 id="h-exp"><span lang="en">This link has expired</span><span lang="nb">Lenken er utløpt</span></h2>
@@ -616,7 +605,7 @@ html.io .blk.in::before { transform:none }
 
     <div class="kort k-mitt" id="mitt"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
       <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
-      <p class="k-hva"><small><span lang="en">When the app launches</span><span lang="nb">Når appen kommer</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
+      <p class="k-hva"><small><span lang="en">When Megin comes to iPhone</span><span lang="nb">Når Megin kommer til iPhone</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
       <div class="k-bunn"><span><span lang="en">Your spot</span><span lang="nb">Din plass</span></span><span class="k-nr"><span lang="en">No.</span><span lang="nb">Nr.</span> <span class="num4"></span></span></div>
     </div>
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
@@ -810,7 +799,7 @@ html.io .blk.in::before { transform:none }
   function seen(e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > -80 && r.top < innerHeight + 80; }
   function swap(l) {
     if (calm.matches || !d.body.animate || l === lang) { setLang(l, true); return; }
-    var parts = $$(".status, h1, .kort, .lede, .join, .panel, .device, .blk, footer").filter(function (e) { return e.getClientRects().length; });
+    var parts = $$("h1, .kort, .lede, .join, .panel, .device, .blk, footer").filter(function (e) { return e.getClientRects().length; });
     var from = parts.map(function (e) { return e.getBoundingClientRect().top; });
     moves.forEach(function (m) { m.cancel(); }); moves = [];
     setLang(l, true);
