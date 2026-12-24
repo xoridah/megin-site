@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-IaJnlfYflBCQCCdcVQMnNLlWQICIn7V39tU78y5QW6Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-ZzOvyQuEQlL+/tTl9PVGVaT0mkQILRUrout6myFoSGw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin: Workout log and calorie tracker for iPhone</title>
 <meta name="description" content="Log sets in one tap, see what to lift next, and track calories and protein in the same iPhone app. Join the waitlist: the first 1,000 get 3 months of Premium free.">
@@ -253,6 +253,7 @@ html:not(.js) body:has(.panel:target) #tilbud { display:none }
 /* honningkrukke mot roboter: usynlig for mennesker og skjermlesere */
 .hp { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden }
 
+.join { display:flex; flex-direction:column } .join .msg { order:-1; margin:0 0 12px }   /* over feltet: under knappen havnet den utenfor skjermen på iPhone */
 .msg { min-height:0; margin:12px 0 0; font-size:15px; line-height:1.4; color:var(--ink) }
 .msg:empty { display:none }
 .msg .ic { display:inline-grid; place-items:center; width:18px; height:18px; margin:-2px 8px 0 0; border-radius:50%; background:var(--warn); color:var(--warn-ink); font:700 12px/1 "Archivo", sans-serif; vertical-align:middle }
@@ -422,6 +423,7 @@ html.rep .halo .flash { animation:flash 1.4s ease-out .66s }
    skjemaet glir over i kortet, overskriften og merket glir rolig til ny plass, ingressen tones ut.
    Navnene settes bare mens overgangen pågår (klassen .vt fra skriptet). ── */
 html.vt .device { view-transition-name:stage }
+.c-nei, html[data-cfeil] .c-ja { display:none } html[data-cfeil] .c-nei { display:revert }
 .s-sen, html[data-later] .s-naa { display:none } html[data-later] .s-sen { display:revert }
 html.vt h1 { view-transition-name:h1 }
 html.vt header { view-transition-name:hdr }
@@ -529,7 +531,7 @@ html.io .blk.in::before { transform:none }
   #tilbud { margin-top:16px }
   .hero > .join { margin-top:14px } .field { gap:10px } .input, .join .btn { height:54px } .fine { margin-top:12px }
   /* etter påmelding: kvitteringen kommer rett under overskriften, telefonen under den */
-  html:not([data-state="idle"]):not([data-state="expired"]) .device.d0 { order:9; margin-top:32px }
+  html:not([data-state="idle"]) .device.d0 { order:9; margin-top:32px }
 }
 @media (max-width:899px) { html[data-lang="en"] .device.d0 { --opptatt:470px } }
 :root[data-theme="light"] .tilb > img { filter:drop-shadow(0 12px 18px rgba(16,19,23,.28)) }
@@ -579,7 +581,7 @@ footer .om { flex:none }
 
 /* ── Fast knapp på mobil når skjemaet er rullet bort ── */
 .fast { position:fixed; z-index:20; left:0; right:0; top:0; display:flex; align-items:center; justify-content:space-between; padding:max(8px, env(safe-area-inset-top, 0px)) var(--side) 8px;
-  background:color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+  background:var(--bg); box-shadow:0 1px 0 var(--line);
   transform:translateY(-110%); visibility:hidden; transition:transform .45s var(--ease), visibility 0s .45s }
 .fast.pa { transform:none; visibility:visible; transition:transform .45s var(--ease) }
 .fast .btn { position:static; height:44px; padding:0 20px; font-size:15px; display:inline-flex; align-items:center; text-decoration:none }
@@ -685,7 +687,7 @@ html.vt .device.s { view-transition-name:none }
     </div>
 
     <div id="confirm" class="panel" tabindex="-1" aria-labelledby="h-cing" aria-busy="true">
-      <h2 id="h-cing"><span class="wait" aria-hidden="true"></span><span><span lang="en">Confirming your email</span><span lang="nb">Bekrefter e-posten din</span></span></h2>
+      <h2 id="h-cing"><span class="wait" aria-hidden="true"></span><span class="c-ja"><span lang="en">Confirming your email</span><span lang="nb">Bekrefter e-posten din</span></span><span class="c-nei"><span lang="en">Not confirmed yet</span><span lang="nb">Ikke bekreftet ennå</span></span></h2>
       <p id="c-info"><span lang="en">This takes a second.</span><span lang="nb">Det tar et øyeblikk.</span></p>
       <p class="msg" id="msg-confirm" role="alert" aria-live="assertive"></p>
       <div class="act" id="c-act" hidden><button type="button" class="btn2" id="c-again"><span lang="en">Try again</span><span lang="nb">Prøv igjen</span></button></div>
@@ -844,9 +846,10 @@ html.vt .device.s { view-transition-name:none }
   /* Bilder og film fra appen: ett sett per språk og drakt (/img/v2/<navn>-<språk>[-lys]). Hentes først når de nærmer seg skjermen. */
   var lang, theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
   var med = $$("[data-m]"), ro = matchMedia("(prefers-reduced-motion: reduce)").matches, stopp = false;
-  function put(img, src) {
-    if (img._w === src) return;
+  function put(img, src, klar) {
+    if (img._w === src) { if (img.complete && img.naturalWidth) klar(); else img.addEventListener("load", klar, { once: true }); return; }
     img._w = src;
+    img.addEventListener("load", klar, { once: true });
     if (!img.getAttribute("src")) { img.src = src; return; }
     var n = new Image(), vis = function () { if (img._w === src) img.src = src; };   /* det gamle bildet står til det nye er klart */
     n.onload = function () { if (n.decode) n.decode().then(vis, vis); else vis(); };
@@ -868,9 +871,9 @@ html.vt .device.s { view-transition-name:none }
     med.forEach(function (m) {
       if (!m._naer) return;
       var on = $(light ? ".l" : ".d", m), off = $(light ? ".d" : ".l", m), base = "/img/v2/" + m.getAttribute("data-m") + "-" + l;
-      put(on, base + (light ? "-lys" : "") + ".webp");
-      on.alt = m.getAttribute("data-" + l); on.removeAttribute("aria-hidden"); on.classList.add("on");
-      off.alt = ""; off.setAttribute("aria-hidden", "true"); off.classList.remove("on");
+      on.alt = m.getAttribute("data-" + l); on.removeAttribute("aria-hidden"); off.alt = ""; off.setAttribute("aria-hidden", "true");
+      m._on = on;
+      put(on, base + (light ? "-lys" : "") + ".webp", function () { if (m._on !== on) return; on.classList.add("on"); off.classList.remove("on"); });
       film(m, base + (light ? "-lys" : ""));
     });
   }
@@ -974,6 +977,7 @@ html.vt .device.s { view-transition-name:none }
       msg.appendChild(b); msg.appendChild(d.createTextNode("?"));
     } else msg.appendChild(d.createTextNode(T[lang][key]));
     if (key === "empty" || key === "invalid") email.setAttribute("aria-invalid", "true");
+    var fr = form.getBoundingClientRect(); if (fr.top < 0 || msg.getBoundingClientRect().bottom > (window.visualViewport ? visualViewport.height : innerHeight) - 60) form.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   email.addEventListener("input", function () { if (lastErr) clearErr(); });
 
@@ -1009,7 +1013,7 @@ html.vt .device.s { view-transition-name:none }
   /* Bekreftelse: lenken i e-posten åpner denne siden, og siden spør funksjonen i bakgrunnen. Ingen omvei om en annen adresse. */
   function confirmNow() {
     var cm = $("#msg-confirm"), w = $(".wait"), t0 = Date.now();
-    cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
+    cm.textContent = ""; root.removeAttribute("data-cfeil"); w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
     send({ a: "confirm", t: confToken }).then(function (j) {
       if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); root.setAttribute("data-place", j.place); }
       if (j.ok) offer(true);
@@ -1018,7 +1022,7 @@ html.vt .device.s { view-transition-name:none }
       /* vis overgangen rolig også når svaret kommer straks */
       setTimeout(function () { confToken = null; setState(next, true, j.ok ? rep : null); }, Math.max(0, 900 - (Date.now() - t0)));
     }).catch(function (e) {
-      w.classList.add("off"); $("#c-info").hidden = true; $("#c-act").hidden = false;
+      w.classList.add("off"); root.setAttribute("data-cfeil", ""); $("#c-info").hidden = true; $("#c-act").hidden = false;
       cm.textContent = T[lang][e && e.message === "server" ? "server" : "net"];
     });
   }
@@ -1073,7 +1077,7 @@ html.vt .device.s { view-transition-name:none }
     root.classList.add("io");
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -6% 0px" });
+    }, { rootMargin: "0px 0px 22% 0px" });
     $$(".rv, .blk, .del").forEach(function (el) { io.observe(el); });
   }
 
