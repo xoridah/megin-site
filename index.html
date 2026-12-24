@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-i8UOPIcG5EkKWj7xU96QnsPvFEjxLODuz8YjM4wPzxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-EeiXsVxfc/mV3TWc3imaNiddBlWimEqCjXcLx01XZ3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Megin – Strength training and food, in one app</title>
-<meta name="description" content="Megin is strength training and food tracking in one app for iPhone. Join the waitlist to hear when it launches.">
+<title>Megin: Workout log and calorie tracker for iPhone</title>
+<meta name="description" content="Log sets in one tap, see what to lift next, and track calories and protein in the same iPhone app. Join the waitlist: the first 1,000 get 3 months of Premium free.">
 <link rel="canonical" href="https://meginapp.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
@@ -19,9 +19,12 @@
 <meta property="og:image" content="https://meginapp.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Megin: strength training and food, in one app.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f0f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f2f2f5" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <script>(function(){var t;try{t=localStorage.getItem("megin-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})()</script>
 <meta name="format-detection" content="telephone=no">
@@ -89,7 +92,7 @@
    Skriptet i <head> setter data-theme før første tegning. Uten JavaScript følger siden systemet (blokken under).
    De to blokkene skal være like: test/bilder.mjs sjekker det. */
 :root[data-theme="light"] {
-  --bg:#f0f1ee; --card:#fff; --card-f:#fff; --lift:#e4e6e1; --lift-h:#d9dcd6; --track:#d0d3cd; --line:rgba(16,19,23,.10); --line2:rgba(16,19,23,.20);
+  --bg:#f2f2f5; --card:#fff; --card-f:#fff; --lift:#e4e6e1; --lift-h:#d9dcd6; --track:#d0d3cd; --line:rgba(16,19,23,.10); --line2:rgba(16,19,23,.20);
   --ink:#101317; --ink2:#565c63; --ink3:#62686f;
   --signal:#e5431f; --sig:229,67,31; --done:#12824a; --warn:#c0203a; --warn-ink:#fff;
   --btn-ink:#fff; --btn-h:#2b3038; --spin:rgba(255,255,255,.28); --focus:rgba(16,19,23,.72);
@@ -101,7 +104,7 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) {
-  --bg:#f0f1ee; --card:#fff; --card-f:#fff; --lift:#e4e6e1; --lift-h:#d9dcd6; --track:#d0d3cd; --line:rgba(16,19,23,.10); --line2:rgba(16,19,23,.20);
+  --bg:#f2f2f5; --card:#fff; --card-f:#fff; --lift:#e4e6e1; --lift-h:#d9dcd6; --track:#d0d3cd; --line:rgba(16,19,23,.10); --line2:rgba(16,19,23,.20);
   --ink:#101317; --ink2:#565c63; --ink3:#62686f;
   --signal:#e5431f; --sig:229,67,31; --done:#12824a; --warn:#c0203a; --warn-ink:#fff;
   --btn-ink:#fff; --btn-h:#2b3038; --spin:rgba(255,255,255,.28); --focus:rgba(16,19,23,.72);
@@ -203,27 +206,19 @@ h1 .soft { color:var(--ink3) }
 .o-off, html[data-offer="full"] .o-on, .p-yes, html[data-place] .p-no { display:none }
 html[data-offer="full"] .o-off { display:block }
 html[data-place] p.p-yes { display:block } html[data-place] span.p-yes { display:inline }
-/* Kortet: tilbudet til de 1000 første, tegnet som et medlemskort. Rillene er en vektskive. Svart i begge drakter, som et ekte kort.
-   Før påmelding: hvor mange plasser som er igjen. Etter bekreftelse: ditt eget nummer. */
-.kort { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; max-width:420px; aspect-ratio:1.66; margin:28px 0 0; padding:22px 24px; border-radius:22px; color:#f5f5f7;
-  background:radial-gradient(120% 130% at 100% 100%, rgba(255,90,31,.55), rgba(255,90,31,.12) 34%, transparent 58%), linear-gradient(145deg, #26262b, #121214 45%, #0b0b0d);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.07), 0 24px 50px -22px rgba(var(--sig), .4) }
-.rill { position:absolute; z-index:-1; right:-22%; bottom:-46%; width:78%; aspect-ratio:1 }
-.rill circle { fill:none; stroke:rgba(255,255,255,.13) }
-.k-top { display:flex; justify-content:space-between; align-items:center; gap:12px; font:600 13px/1 "Archivo", sans-serif; color:#b9bbc2 }
-.k-logo { height:22px; width:105px; flex:none }
-.kort .k-hva { margin:auto 0 0; max-width:10.5em; font:700 clamp(25px, 7.8vw, 32px)/1.02 "Archivo Wide", "Archivo", sans-serif; letter-spacing:-.035em; text-wrap:balance; color:#f5f5f7 }
-.k-hva small { display:block; margin-bottom:7px; font:600 15px/1.2 "Archivo", sans-serif; letter-spacing:0; color:#b9bbc2 }
-.k-bunn { margin-top:18px; display:flex; justify-content:space-between; align-items:center; font:600 14px/1 "Archivo", sans-serif; color:#d9dade; font-variant-numeric:tabular-nums }
-.k-bunn b { font-weight:700; color:#fff }
+/* Tilbudet til de 1000 første: metallkortet som bilde, og vilkåret som tekst rett ved siden av */
+.tilb { display:flex; align-items:center; gap:18px; margin:26px 0 0; max-width:480px }
+.tilb > img { flex:none; width:44%; height:auto; filter:drop-shadow(0 14px 22px rgba(0,0,0,.45)) }
+.t-ord { min-width:0 } .tilb p { margin:0 }
+.t-hvem { font:600 17px/1.28 "Archivo", sans-serif; color:var(--ink); text-wrap:balance; font-variant-numeric:tabular-nums }
+.t-naar { display:none } .tilb p.t-igjen { margin-top:5px; font-size:14px; line-height:1.35; color:var(--ink3); font-variant-numeric:tabular-nums } .t-igjen b { font-weight:600 }
+@media (min-width:900px) { .tilb { gap:28px; max-width:560px } .tilb > img { width:240px } .t-hvem { font-size:19px } .tilb p.t-naar { display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink2) } }
 #left .l1, #left.on .l0 { display:none } #left.on .l1 { display:inline }
-.k-nr { display:inline-flex; align-items:center; gap:.35em; color:#fff }
-.k-nr i { width:34px; height:2px; border-radius:1px; background:currentColor; opacity:.55 }   /* tom linje: her kommer nummeret ditt */
-@media (max-width:359px) { .kort { padding:18px 20px; aspect-ratio:1.5 } .kort .k-hva { font-size:24px } }
-@media (min-width:900px) { .kort { max-width:560px; aspect-ratio:auto; height:188px; padding:24px 28px } .kort .k-hva { max-width:none } .rill { width:58%; right:-14%; bottom:-78% }
+@media (max-width:359px) { .tilb { gap:14px } .t-hvem { font-size:15px } }
+@media (min-width:900px) {
   h1 { font-size:clamp(2.75rem, min(5.3vw, 7.4vh), 4.25rem) } .join { margin-top:24px } }
-.k-mitt { display:none }
-html[data-state="confirmed"][data-place] .k-mitt { display:flex; animation:kort .9s var(--ease) both }
+.t-mitt { display:none; flex-direction:column; align-items:flex-start; gap:12px } .t-mitt > img { width:min(100%, 380px) !important }
+html[data-state="confirmed"][data-place] .t-mitt { display:flex; animation:kort .9s var(--ease) both }
 @keyframes kort { from { opacity:0; transform:perspective(900px) rotateX(26deg) translateY(28px) scale(.94) } }
 html[data-state="confirmed"][data-place] #confirmed { margin-top:20px }
 html:not([data-state="idle"]):not([data-state="expired"]) #tilbud { display:none }
@@ -326,14 +321,9 @@ html:not(.js) .lang { display:none }
 .phone::before { left:-2px; top:19.5%; height:4.2%; box-shadow:0 calc(var(--pw) * .135) 0 var(--ph-key), 0 calc(var(--pw) * .27) 0 var(--ph-key) }
 .phone::after { right:-2px; top:27%; height:11% }
 /* den svarte kanten rundt skjermen er lik i begge drakter, som på en ekte telefon */
-.screen { position:relative; z-index:1; aspect-ratio:390/844; border-radius:calc(var(--pw) * .146); background:var(--ph-scr); box-shadow:0 0 0 calc(var(--pw) * .013) #08080a;
+.screen { position:relative; z-index:1; aspect-ratio:402/874; border-radius:calc(var(--pw) * .146); background:var(--ph-scr); box-shadow:0 0 0 calc(var(--pw) * .013) #08080a;
   overflow:hidden; overflow:clip }
 .screen img, .screen video { position:absolute; inset:0; display:block; width:100%; height:100% }
-/* ett bilde per drakt: det mørke ligger under, det lyse tones inn over, så skjermen aldri blir tom midt i byttet */
-.screen #shot-l { opacity:0 }
-.screen #shot-l.on { opacity:1 }
-.screen video { display:none; object-fit:cover }
-html.has-film .screen video { display:block }
 .halo { position:absolute; z-index:-1; left:50%; top:24%; width:calc(var(--pw) * 2.3); aspect-ratio:1; margin:calc(var(--pw) * -1.15) 0 0 calc(var(--pw) * -1.15); pointer-events:none }
 .halo i { position:absolute; inset:0; border-radius:50%; background:radial-gradient(closest-side, rgba(var(--sig), var(--glow-a)), rgba(var(--sig), var(--glow-b)) 46%, rgba(var(--sig), 0)) }
 .halo .flash { opacity:0 }
@@ -414,12 +404,8 @@ footer p { margin:0; min-height:44px; display:flex; align-items:center }
 .lang, .theme { animation:fade .8s ease-out .8s both }
 h1 { animation:rise .85s var(--ease) .74s both }
 .lede { animation:rise .85s var(--ease) .82s both }
-/* kortet reiser seg som et kort man holder fram, og et lys glir over det én gang */
+/* kortet reiser seg som et kort man holder fram */
 #tilbud { animation:kort 1.05s var(--ease) .8s both }
-.kort::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transform:translateX(-70%);
-  background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.13) 50%, transparent 62%); animation:skinn 1.2s cubic-bezier(.4,0,.2,1) 1.35s }
-.k-mitt::after { animation-delay:.55s }
-@keyframes skinn { 0% { opacity:0; transform:translateX(-70%) } 25% { opacity:1 } 100% { opacity:0; transform:translateX(70%) } }
 .join, html.js .panel { animation:rise .85s var(--ease) .9s both }
 .fine { animation:rise .85s var(--ease) .98s both }
 footer { animation:fade .9s ease-out 1.05s both }
@@ -436,20 +422,22 @@ html.rep .halo .flash { animation:flash 1.4s ease-out .66s }
    Navnene settes bare mens overgangen pågår (klassen .vt fra skriptet). ── */
 html.vt .device { view-transition-name:stage }
 html.vt h1 { view-transition-name:h1 }
+html.vt header { view-transition-name:hdr }
 html.vt .lede { view-transition-name:lede }
-html.vt #tilbud, html.vt .k-mitt { view-transition-name:offer }
+html.vt #tilbud, html.vt .t-mitt { view-transition-name:offer }
 html.vt .join, html.vt #sent, html.vt #confirm, html.vt #confirmed, html.vt #unsubscribe, html.vt #unsubscribed { view-transition-name:card }
 html.vt #expired { view-transition-name:exp }
 html.vt .more { view-transition-name:more }
 html.vtd .panel, html.vtd #tilbud { animation:none }
 ::view-transition-old(root) { display:none }
 ::view-transition-new(root) { animation:none }
+::view-transition-group(hdr) { z-index:2 }
 ::view-transition-group(*) { animation-duration:.6s; animation-timing-function:cubic-bezier(.16,1,.3,1) }
 ::view-transition-old(*) { animation:vt-out .16s ease-in both }
 ::view-transition-new(*) { animation:vt-in .45s cubic-bezier(.16,1,.3,1) .1s both }
 /* det som bare flytter seg, glir uten å tones */
-::view-transition-old(stage), ::view-transition-old(h1), ::view-transition-old(more) { display:none }
-::view-transition-new(stage), ::view-transition-new(h1), ::view-transition-new(more) { animation:none }
+::view-transition-old(hdr), ::view-transition-old(stage), ::view-transition-old(h1), ::view-transition-old(more) { display:none }
+::view-transition-new(hdr), ::view-transition-new(stage), ::view-transition-new(h1), ::view-transition-new(more) { animation:none }
 @keyframes vt-out { to { opacity:0 } }
 @keyframes vt-in { from { opacity:0 } }
 
@@ -468,7 +456,7 @@ html.io .blk.in::before { transform:none }
   html.tt { transition:--bg .3s cubic-bezier(.6,0,.4,1), --card .3s cubic-bezier(.6,0,.4,1), --card-f .3s cubic-bezier(.6,0,.4,1), --lift .3s cubic-bezier(.6,0,.4,1), --lift-h .3s cubic-bezier(.6,0,.4,1), --track .3s cubic-bezier(.6,0,.4,1), --line .3s cubic-bezier(.6,0,.4,1), --line2 .3s cubic-bezier(.6,0,.4,1), --ink .3s cubic-bezier(.6,0,.4,1), --ink2 .3s cubic-bezier(.6,0,.4,1), --ink3 .3s cubic-bezier(.6,0,.4,1), --signal .3s cubic-bezier(.6,0,.4,1), --done .3s cubic-bezier(.6,0,.4,1), --warn .3s cubic-bezier(.6,0,.4,1), --warn-ink .3s cubic-bezier(.6,0,.4,1), --btn-ink .3s cubic-bezier(.6,0,.4,1), --btn-h .3s cubic-bezier(.6,0,.4,1), --ph-hi .3s cubic-bezier(.6,0,.4,1), --ph-in .3s cubic-bezier(.6,0,.4,1), --ph-out .3s cubic-bezier(.6,0,.4,1), --ph-sh .3s cubic-bezier(.6,0,.4,1), --ph-sh1 .3s cubic-bezier(.6,0,.4,1), --ph-sh2 .3s cubic-bezier(.6,0,.4,1), --ph-key .3s cubic-bezier(.6,0,.4,1), --ph-scr .3s cubic-bezier(.6,0,.4,1), --ring .3s cubic-bezier(.6,0,.4,1), --csl .3s cubic-bezier(.6,0,.4,1), --csd .3s cubic-bezier(.6,0,.4,1), --p0 .3s cubic-bezier(.6,0,.4,1), --p1 .3s cubic-bezier(.6,0,.4,1), --p2 .3s cubic-bezier(.6,0,.4,1), --p3 .3s cubic-bezier(.6,0,.4,1), --p4 .3s cubic-bezier(.6,0,.4,1), --glow-a .3s cubic-bezier(.6,0,.4,1), --glow-b .3s cubic-bezier(.6,0,.4,1) }
   html.tt body *, html.tt body *::before, html.tt body *::after { transition:none !important }
   html.tt .theme .sun, html.tt .theme .moon { transition:transform .45s var(--ease), opacity .25s ease !important }
-  html.tt .screen .sw { transition:opacity .3s cubic-bezier(.6,0,.4,1) !important }
+  html.tt .sw { transition:opacity .3s cubic-bezier(.6,0,.4,1) !important }
 }
 
 @media (max-height:640px) { .hero { padding-top:16px; padding-bottom:24px } .join { margin-top:24px } }
@@ -514,12 +502,115 @@ html.io .blk.in::before { transform:none }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important }
 }
+
+/* ══ Side v2 ══ Ett bilde per drakt: det mørke ligger under, det lyse tones inn over. */
+.screen img, .screen video { position:absolute; inset:0; display:block; width:100%; height:100% }
+.sw { opacity:0 } .sw.on { opacity:1 }
+.screen video { opacity:0; object-fit:cover } .screen video.gar { opacity:1 }
+.clip { overflow:hidden; padding:4px 4px 0; margin:-4px -4px 0 }
+/* demoen: stopp og spill av */
+.pause { appearance:none; border:0; margin:0; padding:0; background:none; position:absolute; z-index:2; right:calc(var(--pw) * -.17); top:0; width:44px; height:44px; color:var(--ink3); cursor:pointer }
+.pause svg { width:24px; height:24px; display:block; margin:auto; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round }
+.pause .p2 { fill:currentColor } .pause .p2, .pause.av .p1 { display:none } .pause.av .p2 { display:block }
+.pause:hover { color:var(--ink) }
+
+/* Første skjerm på mobil: overskriften, demoen, kortet lagt foran telefonen, skjemaet. Alt over kanten på en vanlig iPhone. */
+@media (max-width:899px) {
+  .top { padding-top:max(12px, env(safe-area-inset-top, 0px)); padding-bottom:4px }
+  .intro { display:flex; flex-direction:column; align-items:stretch; padding-top:14px; padding-bottom:28px }
+  .hero { display:contents }
+  .hero > * { order:3; width:100%; max-width:480px; margin-left:auto; margin-right:auto }
+  .hero > h1 { order:1; font-size:clamp(1.9rem, 8.9vw, 3rem); text-align:left }
+  .device.d0 { order:2; --pw:clamp(222px, calc((100svh - var(--opptatt, 432px)) / .875), min(300px, 76vw)); margin-top:18px }
+  .d0 .clip { height:calc(var(--pw) * .885 + 30px) }   /* til og med sett 2: det er det som skjer i demoen */
+  .d0 .halo { top:46% }
+  #tilbud { margin-top:16px }
+  .hero > .join { margin-top:14px } .field { gap:10px } .input, .join .btn { height:54px } .fine { margin-top:12px }
+  /* etter påmelding: kvitteringen kommer rett under overskriften, telefonen under den */
+  html:not([data-state="idle"]):not([data-state="expired"]) .device.d0 { order:9; margin-top:32px }
+}
+@media (max-width:899px) { html[data-lang="en"] .device.d0 { --opptatt:470px } }
+:root[data-theme="light"] .tilb > img { filter:drop-shadow(0 12px 18px rgba(16,19,23,.28)) }
+@media (min-width:900px) { .device.d0 { --pw:clamp(240px, calc((100vh - 210px) * .46), 330px) } }
+
+/* ── Seksjonene: én idé hver. Stor overskrift, én setning, appen stor. Ingen kort. ── */
+.more { padding-top:0; padding-bottom:0 }
+.del { position:relative; padding:72px 0 0 }
+.del h2, .blk h2 { margin:0; font:700 clamp(1.95rem, 8.6vw, 3.4rem)/1.04 "Archivo Wide", "Archivo", sans-serif; letter-spacing:-.035em; text-wrap:balance }
+.del .soft { color:var(--ink3); display:block }
+.ord p { margin:14px 0 0; max-width:36ch; font-size:17px; line-height:1.5; color:var(--ink2); text-wrap:pretty }
+.ord p a { color:var(--ink); font-weight:600; text-decoration:none }
+.vis { margin-top:36px }
+.device.s { --pw:min(310px, 80vw) }
+.device.s .clip { height:calc(var(--pw) * 1.49 + 4px) }   /* til og med «Start økten» */
+.device.s .pause { right:0; top:-46px } .hjm .vis { margin-top:50px }
+.del:has(.device.s)::after { content:""; display:block; height:1px; background:var(--line); margin:0 calc(var(--side) * -1) }
+/* rett fra appen, uten ramme: samme bunn som siden */
+.flate { position:relative; margin:0 calc(var(--side) * -1) }
+.flate img { display:block; width:100%; height:auto } .flate .l { position:absolute; inset:0 }
+.opp .vis { margin-top:28px } .rek .vis, .sty .vis, .mat .vis { margin-top:24px }
+.ord p { text-wrap:balance }
+/* tekstkanten i utsnittet (20 av 402) står rett under tekstkanten på siden */
+.sty .flate, .mat .flate { margin:0 -5.525% }
+.rek .flate { width:84%; max-width:300px; margin:0 auto } .rek .flate img { border-radius:5.78% / 4.135% }
+
+/* ── Gratis og Premium ── */
+.to { margin-top:40px; display:grid; gap:48px }
+.pris h3 { margin:0; font:700 20px/1.2 "Archivo", sans-serif; letter-spacing:-.01em }
+.pris ul { list-style:none; margin:14px 0 0; padding:0 }
+.pris li { display:grid; grid-template-columns:22px 1fr; gap:14px; align-items:start; padding:13px 0; font-size:17px; line-height:1.35; border-top:1px solid var(--line) }
+.pris li:first-child { border-top:0 }
+.pris li svg { width:22px; height:22px; fill:none; stroke:var(--ink2); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round }
+.pris .pr li svg { stroke:var(--ink) }
+.pris b { font-weight:600 } .pris small { display:block; margin-top:3px; font-size:15px; color:var(--ink2) }
+.pris .alt { margin:6px 0 0; color:var(--ink2); font-size:15px }
+.pv { padding-top:88px }
+.blk { margin-top:88px; padding:40px 0 0 } .blk h2 { font-size:clamp(1.75rem, 7.4vw, 2.6rem) }
+.blk::before, .blk:first-child::before { background:var(--line) }
+
+/* ── Avslutningen ── */
+.del.end { display:block; padding:104px 0 72px }
+.end .tilb.stor { flex-direction:column; align-items:flex-start; gap:18px; margin-top:32px } .end .tilb.stor > img { width:100% } .end .ord .t-igjen { margin:0; font:500 15px/1.4 "Archivo", sans-serif; letter-spacing:0 }
+.end .btn { position:static; display:flex; justify-content:center; align-items:center; text-decoration:none; height:58px; margin-top:20px; max-width:480px }
+.end .soft { color:var(--ink3) }
+.igjen .l1, .igjen.on .l0 { display:none } .igjen.on .l1 { display:inline }
+footer .om { flex:none }
+
+/* ── Fast knapp på mobil når skjemaet er rullet bort ── */
+.fast { position:fixed; z-index:20; left:0; right:0; top:0; display:flex; align-items:center; justify-content:space-between; padding:max(8px, env(safe-area-inset-top, 0px)) var(--side) 8px;
+  background:color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+  transform:translateY(-110%); visibility:hidden; transition:transform .45s var(--ease), visibility 0s .45s }
+.fast.pa { transform:none; visibility:visible; transition:transform .45s var(--ease) }
+.fast .btn { position:static; height:44px; padding:0 20px; font-size:15px; display:inline-flex; align-items:center; text-decoration:none }
+.f-logo { width:36px; height:27px; color:var(--ink) }
+html:not([data-state="idle"]):not([data-state="expired"]) .fast { display:none }
+
+@media (min-width:900px) {
+  .fast { padding-left:max(24px, calc(50vw - 576px)); padding-right:max(24px, calc(50vw - 576px)) }
+  .del:not(.pris):not(.pv):not(.end) { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:0 72px; align-items:center; padding-top:120px }
+  .del.snu .ord { order:2 } .del .vis { margin-top:0 !important }
+  .ord p { font-size:20px; margin-top:20px }
+  .device.s { --pw:360px; margin:0 auto } .device.s .clip { height:540px }
+  .del:has(.device.s)::after { grid-column:1 / -1; order:3; margin:0 }
+  .flate { margin:0 } .opp .flate { margin:0 -40px 0 0 } .sty .flate, .mat .flate { margin:0 -5.525% }
+  .rek .flate { width:auto; max-width:400px; margin:0 auto }
+  .pris { padding-top:152px } .to { grid-template-columns:1fr 1fr; gap:72px; margin-top:56px }
+  .pv { padding-top:152px } .pv .ord { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:end } .pv .ord p { margin:0 }
+  .blk { margin-top:136px; padding-top:56px; grid-template-columns:1fr !important; gap:40px }
+  .del.end { padding:160px 0 120px } .end .ord { display:grid; grid-template-columns:1fr 480px; column-gap:72px; align-items:center }
+  .end .ord h2 { grid-row:1 / 3; font-size:clamp(3rem, 5.4vw, 4.6rem) } .end .tilb.stor { margin:0 }
+  .end .btn { height:60px }
+}
+html.vt .fast { display:none }
+.opp .flate { -webkit-mask-image:linear-gradient(transparent, #000 4.5%); mask-image:linear-gradient(transparent, #000 4.5%) }
+html.vt .device.s { view-transition-name:none }
+.end h2 .o-on { display:inline } html[data-offer="full"] .end h2 .o-on { display:none } html[data-offer="full"] .end h2 .o-off { display:inline }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://meginapp.com/#org","name":"Megin","url":"https://meginapp.com/","logo":"https://meginapp.com/logo.png","email":"post@meginapp.com","sameAs":["https://www.instagram.com/meginapp","https://www.tiktok.com/@meginapp"]},
 {"@type":"WebSite","@id":"https://meginapp.com/#site","url":"https://meginapp.com/","name":"Megin","inLanguage":["en","nb"],"publisher":{"@id":"https://meginapp.com/#org"}},
-{"@type":"MobileApplication","name":"Megin","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Strength training and food tracking in one app for iPhone. Not released yet.","url":"https://meginapp.com/","publisher":{"@id":"https://meginapp.com/#org"}}
+{"@type":"MobileApplication","name":"Megin","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Workout log and calorie tracker in one app for iPhone. Not released yet.","featureList":["Workout logging","Exercise library with guides","Food diary with barcode scanner"],"url":"https://meginapp.com/","publisher":{"@id":"https://meginapp.com/#org"}}
 ]}
 </script>
 </head>
@@ -547,18 +638,14 @@ html.io .blk.in::before { transform:none }
   </div>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="megin-logo" viewBox="-10 -23.6 5022.4 1047.3" overflow="visible"><g><path fill="#f5f5f7" d="M50 0H272.73A50 50 0 0 1 322.73 50V144.22L681.82 494.89L1040.91 144.22V50A50 50 0 0 1 1090.91 0H1313.64A50 50 0 0 1 1363.64 50V950A50 50 0 0 1 1313.64 1000H1090.91A50 50 0 0 1 1040.91 950V662.97L681.82 1013.64L322.73 662.97V950A50 50 0 0 1 272.73 1000H50A50 50 0 0 1 0 950V50A50 50 0 0 1 50 0Z"/></g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="megin-m" viewBox="-10 -23.6 1390 1047.3"><path fill="currentColor" d="M50 0H272.73A50 50 0 0 1 322.73 50V144.22L681.82 494.89L1040.91 144.22V50A50 50 0 0 1 1090.91 0H1313.64A50 50 0 0 1 1363.64 50V950A50 50 0 0 1 1313.64 1000H1090.91A50 50 0 0 1 1040.91 950V662.97L681.82 1013.64L322.73 662.97V950A50 50 0 0 1 272.73 1000H50A50 50 0 0 1 0 950V50A50 50 0 0 1 50 0Z"/><circle fill="var(--signal)" cx="681.82" cy="145.45" r="159.09"/></symbol><symbol id="megin-logo" viewBox="-10 -23.6 5022.4 1047.3" overflow="visible"><g><path fill="#f5f5f7" d="M50 0H272.73A50 50 0 0 1 322.73 50V144.22L681.82 494.89L1040.91 144.22V50A50 50 0 0 1 1090.91 0H1313.64A50 50 0 0 1 1363.64 50V950A50 50 0 0 1 1313.64 1000H1090.91A50 50 0 0 1 1040.91 950V662.97L681.82 1013.64L322.73 662.97V950A50 50 0 0 1 272.73 1000H50A50 50 0 0 1 0 950V50A50 50 0 0 1 50 0Z"/></g>
       <g><circle fill="#ff5a1f" cx="681.82" cy="145.45" r="159.09"/></g>
       <path fill="#f5f5f7" transform="translate(1783.64 250)" d="M157 273l-2 -112l6 0l17 55l20 57l81 219l149 0l86 -232l31 -99l6 0l-2 105l0 226l167 0l0 -484l-255 0l-69 198l-28 93l-5 0l-25 -89l-71 -202l-263 0l0 484l157 0zM1399 374l-352 0l0 -71l299 0l0 -111l-299 0l0 -66l346 0l0 -118l-514 0l0 484l520 0zM1804 500l34 -1l32 -4l27 -4l29 -7l23 -8l26 -11l23 -13l22 -15l15 55l95 0l0 -270l-315 0l0 97l151 0l-1 11l-3 9l-6 9l-10 8l-13 8l-14 6l-17 5l-19 3l-20 3l-21 1l-40 0l-19 -2l-17 -3l-16 -4l-11 -5l-14 -6l-9 -6l-11 -9l-7 -7l-6 -9l-7 -12l-4 -10l-4 -15l-4 -25l1 -42l4 -24l4 -12l5 -10l7 -10l6 -8l9 -9l11 -8l9 -6l13 -6l26 -9l17 -4l17 -2l39 -2l36 3l30 6l13 5l12 5l11 6l9 8l7 8l4 8l3 8l1 9l163 0l-2 -22l-4 -21l-8 -19l-10 -18l-13 -17l-17 -17l-21 -15l-24 -14l-30 -13l-33 -10l-36 -8l-42 -6l-40 -3l-46 0l-40 3l-45 7l-34 8l-32 10l-29 13l-27 15l-23 18l-20 20l-17 22l-11 20l-7 16l-6 16l-5 18l-3 18l-2 19l-1 20l1 38l5 37l4 18l5 16l6 16l7 15l8 14l10 13l15 17l12 11l13 10l14 9l15 8l32 14l27 8l40 8l44 4zM2286 8l0 484l167 0l0 -484zM2779 492l-1 -250l7 0l46 42l243 208l145 0l0 -484l-158 0l1 249l-7 0l-44 -40l-243 -209l-147 0l0 484z"/></symbol></svg>
 <main id="main">
 <section class="intro" aria-labelledby="h1">
   <div class="hero">
     <h1 id="h1"><span lang="en">Strength training and food, <span class="soft">in&nbsp;one&nbsp;app.</span></span><span lang="nb">Styrketrening og mat, <span class="soft">i&nbsp;én&nbsp;app.</span></span></h1>
-    <div class="kort o-on" id="tilbud"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
-      <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
-      <p class="k-hva"><small><span lang="en">When Megin comes to iPhone</span><span lang="nb">Når Megin kommer til iPhone</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
-      <div class="k-bunn"><span id="left"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b id="left-n" lang="en"></b><b id="left-nb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span><span class="k-nr" aria-hidden="true"><span lang="en">No.</span><span lang="nb">Nr.</span> <i></i></span></div>
-    </div>
+    <div class="tilb o-on" id="tilbud"><img lang="en" src="/img/kort-en.webp" width="1000" height="674" alt="Megin card: 3 months of Premium, free"><img lang="nb" src="/img/kort-nb.webp" width="1000" height="674" alt="Megin-kort: 3 måneder Premium gratis"><div class="t-ord"><p class="t-hvem"><span lang="en">For the first 1,000 on the waitlist</span><span lang="nb">Til de første 1000 på ventelisten</span></p><p class="t-naar"><span lang="en">You get it when Megin comes to iPhone. It stops by itself, and nothing is charged.</span><span lang="nb">Du får det når Megin kommer til iPhone. Det stopper av seg selv, og ingenting trekkes.</span></p><p class="t-igjen"><span id="left"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b id="left-n" lang="en"></b><b id="left-nb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span></p></div></div>
     <p class="lede o-off"><span lang="en">Hear when it comes to iPhone, and get a chance to try the beta first.</span><span lang="nb">Få beskjed når den kommer til iPhone, og mulighet til å prøve betaen først.</span></p>
 
     <div id="expired" class="panel exp" tabindex="-1" aria-labelledby="h-exp">
@@ -603,11 +690,7 @@ html.io .blk.in::before { transform:none }
       <div class="act" id="c-act" hidden><button type="button" class="btn2" id="c-again"><span lang="en">Try again</span><span lang="nb">Prøv igjen</span></button></div>
     </div>
 
-    <div class="kort k-mitt" id="mitt"><svg class="rill" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><circle cx="160" cy="160" r="28"/><circle cx="160" cy="160" r="58"/><circle cx="160" cy="160" r="100"/><circle cx="160" cy="160" r="106"/><circle cx="160" cy="160" r="140"/><circle cx="160" cy="160" r="146"/><circle cx="160" cy="160" r="158"/></svg>
-      <div class="k-top"><svg class="k-logo" viewBox="-10 -23.6 5022.4 1047.3" aria-hidden="true" focusable="false"><use href="#megin-logo" x="-10" y="-23.6" width="5022.4" height="1047.3"/></svg><span lang="en">The first 1,000</span><span lang="nb">De første 1000</span></div>
-      <p class="k-hva"><small><span lang="en">When Megin comes to iPhone</span><span lang="nb">Når Megin kommer til iPhone</span></small><span lang="en">3 months of Premium, free</span><span lang="nb">3 måneder Premium gratis</span></p>
-      <div class="k-bunn"><span><span lang="en">Your spot</span><span lang="nb">Din plass</span></span><span class="k-nr"><span lang="en">No.</span><span lang="nb">Nr.</span> <span class="num4"></span></span></div>
-    </div>
+    <div class="tilb t-mitt" id="mitt"><img lang="en" src="/img/kort-en.webp" width="1000" height="674" alt="Megin card: 3 months of Premium, free" loading="lazy"><img lang="nb" src="/img/kort-nb.webp" width="1000" height="674" alt="Megin-kort: 3 måneder Premium gratis" loading="lazy"></div>
     <div id="confirmed" class="panel" tabindex="-1" aria-labelledby="h-conf">
       <h2 id="h-conf"><span class="p-no"><span lang="en">You’re on the list</span><span lang="nb">Du står på listen</span></span><span class="p-yes"><span lang="en">You’re number <span class="num"></span></span><span lang="nb">Du er nummer <span class="num"></span></span></span></h2>
       <p class="won p-yes"><span lang="en">The code comes by email when the app is out. It stops by itself, and nothing is charged.</span><span lang="nb">Koden kommer på <span class="nw">e-post</span> når appen er ute. Den stopper av seg selv, og ingenting trekkes.</span></p>
@@ -641,43 +724,49 @@ html.io .blk.in::before { transform:none }
 
   <!-- Appen: økten i en iPhone-ramme. Skriptet setter inn bildet på riktig språk; uten skript vises det engelske.
        Opptaket av økten kan legges oppå senere: fyll inn FILM nederst i skriptet. -->
-  <figure class="device">
+  <figure class="device d0">
     <div class="halo" aria-hidden="true"><i class="glow"></i><i class="flash"></i>
       <svg viewBox="-230 -230 460 460" focusable="false"><circle r="118"/><circle r="166"/><circle r="222"/><circle class="rip r1" r="86"/><circle class="rip r2" r="86"/></svg>
     </div>
-    <div class="ph"><div class="phone"><div class="screen">
-      <img id="shot" class="sw" width="780" height="1688" decoding="async" alt="">
-      <img id="shot-l" class="sw" width="780" height="1688" decoding="async" alt="">
-      <noscript><picture><source media="(prefers-color-scheme: light)" type="image/webp" srcset="/img/app-en-lys.webp"><source media="(prefers-color-scheme: light)" srcset="/img/app-en-lys.jpg"><source type="image/webp" srcset="/img/app-en.webp"><img src="/img/app-en.jpg" width="780" height="1688" alt="The Megin app during a workout: goblet squat, first set logged and the rest timer running."></picture></noscript>
-      <video id="film" muted playsinline loop preload="none" aria-hidden="true"></video>
-    </div></div></div>
+    <div class="clip"><div class="ph"><div class="phone"><div class="screen" data-m="okt" data-en="The Megin app during a workout. One tap logs set 2 of squats, 55 kg for 9 reps, and the rest timer starts." data-nb="Megin-appen midt i en økt. Ett trykk fører sett 2 i knebøy, 55 kg og 9 reps, og pausen starter."><noscript><img class="nojs" src="/img/v2/okt-en.webp" width="804" height="1748" alt="The Megin app during a workout."></noscript><img class="sw d" width="804" height="1748" decoding="async" alt=""><img class="sw l" width="804" height="1748" decoding="async" alt=""><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div></div></div>
+    <button type="button" class="pause" hidden><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.6v10.8l8.6-5.4z"/></svg></button>
   </figure>
 </section>
 
 <div class="more">
-  <section class="blk" aria-labelledby="h-what">
-    <h2 class="eyebrow rv" id="h-what"><span lang="en">What Megin does</span><span lang="nb">Hva Megin gjør</span></h2>
-    <ul class="feats">
-      <li class="rv" style="--i:0">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="14.5" cy="12" r="7"/><path d="M11.6 12.2l2 2 3.6-4"/><path d="M2.5 9h3M1.5 12h4M2.5 15h3"/></svg></span>
-        <h3><span lang="en">Log a set in one tap</span><span lang="nb">Før settet med ett trykk</span></h3>
-        <p><span lang="en">You see what you lifted last time, and the weight is filled in. One tap logs the set.</span><span lang="nb">Du ser hva du tok sist, og vekten står klar. Ett trykk fører settet.</span></p>
-      </li>
-      <li class="rv" style="--i:1">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
-        <h3><span lang="en">A program that adapts to you</span><span lang="nb">Et program som følger deg</span></h3>
-        <p><span lang="en">Each workout builds on how the last one went, with a suggested weight for every set.</span><span lang="nb">Hver økt bygger på hvordan den forrige gikk, med forslag til vekt i hvert sett.</span></p>
-      </li>
-      <li class="rv" style="--i:2">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 9V7.5c0-2 1.3-3.6 3.8-4"/><path d="M12 8.2C11.6 6.4 10.2 5.3 8 5.2"/></svg></span>
-        <h3><span lang="en">Food and protein, same app</span><span lang="nb">Mat og protein i samme app</span></h3>
-        <p><span lang="en">Scan the barcode or search, and keep an eye on protein, without a second app.</span><span lang="nb">Skann strekkoden eller søk, og følg med på proteinet, uten en egen app til det.</span></p>
-      </li>
-    </ul>
+  <section class="del hjm snu" aria-labelledby="h-hjm">
+    <div class="ord rv"><h2 id="h-hjm"><span lang="en">See what <span class="soft">you’re training.</span></span><span lang="nb">Se hva <span class="soft">du skal trene.</span></span></h2><p><span lang="en">Tap an exercise, and only the muscles it works light up.</span><span lang="nb">Trykk på en øvelse, så lyser bare musklene den treffer.</span></p></div>
+    <div class="vis rv"><div class="device s"><div class="clip"><div class="ph"><div class="phone"><div class="screen" data-m="hjem" data-en="Home in the app: today’s workout, Full Body A, with its muscles lit on the body. Tapping squat, bench press and cable row lights only their muscles." data-nb="Hjem i appen: dagens økt, Helkropp A, med musklene lyst opp på kroppen. Trykk på knebøy, benkpress og kabelroing lyser bare opp musklene deres."><img class="sw d" width="804" height="1748" decoding="async" alt=""><img class="sw l" width="804" height="1748" decoding="async" alt=""><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div></div></div><button type="button" class="pause" hidden><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.6v10.8l8.6-5.4z"/></svg></button></div></div>
   </section>
-
+  <section class="del opp" aria-labelledby="h-opp">
+    <div class="ord rv"><h2 id="h-opp"><span lang="en">Go heavier <span class="soft">when you’re ready.</span></span><span lang="nb">Vekten går opp <span class="soft">når du er klar.</span></span></h2><p><span lang="en">Hit every rep last time, and Megin suggests more today. You always have the final say.</span><span lang="nb">Klarte du alle repsene sist, foreslår Megin mer i dag. Du bestemmer alltid selv.</span></p></div>
+    <div class="vis rv"><div class="flate" data-m="opp" data-en="Seated cable row in the app: goal 50 kg for 8, last time 45 kg for 12. Set 1 is logged with a trophy and plus 5 kg." data-nb="Sittende kabelroing i appen: mål 50 kg × 8, sist 45 × 12. Sett 1 er ført med pokal og +5 kg."><img class="sw d" width="1206" height="894" decoding="async" alt=""><img class="sw l" width="1206" height="894" decoding="async" alt=""></div></div>
+  </section>
+  <section class="del rek snu" aria-labelledby="h-rek">
+    <div class="ord rv"><h2 id="h-rek"><span lang="en">Records are <span class="soft">worth showing.</span></span><span lang="nb">En rekord <span class="soft">skal synes.</span></span></h2><p><span lang="en">Each one becomes a card you can share.</span><span lang="nb">Hver av dem blir et kort du kan dele.</span></p></div>
+    <div class="vis rv"><div class="flate" data-m="plakat" data-en="A record card from the app: seated cable row, 50 kg for 10 reps, 5 kg more than before." data-nb="Et rekordkort fra appen: sittende kabelroing, 50 kg × 10 reps, 5 kg mer enn før."><img class="sw d" width="1038" height="1451" decoding="async" alt=""><img class="sw l" width="1038" height="1451" decoding="async" alt=""></div></div>
+  </section>
+  <section class="del sty" aria-labelledby="h-sty">
+    <div class="ord rv"><h2 id="h-sty"><span lang="en">See how far <span class="soft">you’ve come.</span></span><span lang="nb">Se hvor langt <span class="soft">du har kommet.</span></span></h2><p><span lang="en">Gray is where you started, green is what you’ve added.</span><span lang="nb">Grått er der du startet, grønt er det du har lagt på.</span></p></div>
+    <div class="vis rv"><div class="flate" data-m="styrke" data-en="Stronger since October: deadlift 77.5 kg, plus 27.5. Hip thrust 65 kg, plus 25. Squat 55 kg, plus 15. Bench press 40 kg, plus 10." data-nb="Sterkere siden oktober: markløft 77,5 kg, +27,5. Hip thrust 65 kg, +25. Knebøy 55 kg, +15. Benkpress 40 kg, +10."><img class="sw d" width="1206" height="516" decoding="async" alt=""><img class="sw l" width="1206" height="516" decoding="async" alt=""></div></div>
+  </section>
+  <section class="del mat snu" aria-labelledby="h-mat">
+    <div class="ord rv"><h2 id="h-mat"><span lang="en">Food, <span class="soft">without a second app.</span></span><span lang="nb">Maten, <span class="soft">uten en app til.</span></span></h2><p><span lang="en">Scan the barcode or search, and see protein and calories right on Home.</span><span lang="nb">Skann strekkoden eller søk, og se protein og kalorier rett på Hjem.</span></p></div>
+    <div class="vis rv"><div class="flate" data-m="matdag" data-en="Food today: 79 of 135 grams of protein and 1,480 of 2,600 kcal." data-nb="Mat i dag: 79 av 135 g protein og 1480 av 2600 kcal."><img class="sw d" width="1206" height="342" decoding="async" alt=""><img class="sw l" width="1206" height="342" decoding="async" alt=""></div></div>
+  </section>
+  <section class="del pris" aria-labelledby="h-pris">
+    <h2 id="h-pris" class="rv"><span lang="en">Free to train. <span class="soft">Premium to go deeper.</span></span><span lang="nb">Gratis å trene med. <span class="soft">Premium går dypere.</span></span></h2>
+    <div class="to">
+      <div class="gr rv"><h3><span lang="en">Free</span><span lang="nb">Gratis</span></h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Unlimited workout logging</span><span lang="nb">Logging uten grense</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">A plan that fits your week</span><span lang="nb">Plan som følger uken din</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">A suggested weight for every set</span><span lang="nb">Forslag til vekt i hvert sett</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">281 exercises with guides</span><span lang="nb">281 øvelser med veiledning</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Your own programs</span><span lang="nb">Egne programmer</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Food diary and barcode scanner</span><span lang="nb">Matdagbok og strekkodeskanner</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Export and backup</span><span lang="nb">Eksport og sikkerhetskopi</span></span></li></ul></div>
+      <div class="pr rv"><h3>Premium</h3><p class="alt"><span lang="en">Everything in Free, and:</span><span lang="nb">Alt i Gratis, og:</span></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Weekly report</span><span lang="nb">Ukerapport</span></b><small><span lang="en">What went up, and one tip</span><span lang="nb">Hva som gikk opp, og ett råd</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Goals with a forecast</span><span lang="nb">Mål med prognose</span></b><small><span lang="en">See when you’ll get there</span><span lang="nb">Se når du er framme</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Analysis</span><span lang="nb">Analyse</span></b><small><span lang="en">Sets per muscle and strength level</span><span lang="nb">Sett per muskel og styrkenivå</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Calorie goal that adjusts</span><span lang="nb">Kalorimål som justerer seg</span></b><small><span lang="en">Follows your weight and your food</span><span lang="nb">Følger vekten og maten din</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Measurements and photos</span><span lang="nb">Kroppsmål og bilder</span></b><small><span lang="en">See the change over time</span><span lang="nb">Se endringen over tid</span></small></span></li></ul></div>
+    </div>
+  </section>
+  <section class="del pv" aria-labelledby="h-pv">
+    <div class="ord rv"><h2 id="h-pv"><span lang="en">Your training <span class="soft">stays on your phone.</span></span><span lang="nb">Treningen din <span class="soft">ligger på telefonen.</span></span></h2>
+    <p><span lang="en">No account needed. Create one if you want a copy for your next phone. No ads, and we never sell your data. <a href="/privacy.html">Privacy</a></span><span lang="nb">Du trenger ingen konto. Lag en hvis du vil ha en kopi til neste telefon. Ingen reklame, og vi selger aldri dataene dine. <a href="/personvern.html">Personvern</a></span></p></div>
+  </section>
   <section class="blk" aria-labelledby="h-faq">
-    <h2 class="eyebrow rv" id="h-faq"><span lang="en">Questions</span><span lang="nb">Spørsmål</span></h2>
+    <h2 class="rv" id="h-faq"><span lang="en">Questions</span><span lang="nb">Spørsmål</span></h2>
     <dl class="faq">
       <div class="rv" style="--i:0">
         <dt><span lang="en">When is it coming?</span><span lang="nb">Når kommer appen?</span></dt>
@@ -689,20 +778,21 @@ html.io .blk.in::before { transform:none }
       </div>
       <div class="rv" style="--i:2">
         <dt><span lang="en">What does it cost?</span><span lang="nb">Hva koster den?</span></dt>
-        <dd><span lang="en">Logging your workouts will be free, with no limit. An optional Premium subscription will add more.</span><span lang="nb">Logging av økter blir gratis, uten grense. Et valgfritt Premium-abonnement gir mer.</span></dd>
+        <dd><span lang="en">Logging your workouts will be free, with no limit. Premium is an optional subscription.</span><span lang="nb">Logging av økter blir gratis, uten grense. Premium er et valgfritt abonnement.</span></dd>
       </div>
     </dl>
   </section>
 
-  <section class="blk end" aria-labelledby="h-end">
-    <p class="rv" id="h-end"><span lang="en">Be among the first <span class="soft">to try Megin.</span></span><span lang="nb">Vær blant de første <span class="soft">som prøver Megin.</span></span></p>
-    <a class="btn rv" style="--i:1" href="#join" id="end-go"><span lang="en">Join the waitlist</span><span lang="nb">Meld meg på</span></a>
+  <section class="del end" aria-labelledby="h-end">
+    <div class="ord"><h2 class="rv" id="h-end"><span class="o-on"><span lang="en">Be among <span class="soft">the first 1,000.</span></span><span lang="nb">Bli en av <span class="soft">de 1000 første.</span></span></span><span class="o-off"><span lang="en">Be there <span class="soft">on day one.</span></span><span lang="nb">Vær med <span class="soft">fra dag én.</span></span></span></h2><div class="tilb o-on stor rv"><img lang="en" src="/img/kort-en.webp" width="1000" height="674" alt="Megin card: 3 months of Premium, free" loading="lazy"><img lang="nb" src="/img/kort-nb.webp" width="1000" height="674" alt="Megin-kort: 3 måneder Premium gratis" loading="lazy"><div class="t-ord"><p class="t-igjen"><span class="igjen"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b class="ln" lang="en"></b><b class="lnb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span></p></div></div>
+    <a class="btn rv" href="#join" id="end-go"><span lang="en">Join the waitlist</span><span lang="nb">Meld meg på</span></a></div>
   </section>
 </div>
 </main>
 
+<div class="fast" id="fast" aria-hidden="true"><svg class="f-logo" viewBox="-10 -23.6 1390 1047.3" aria-hidden="true"><use href="#megin-m"/></svg><a class="btn" href="#join" id="fast-go" tabindex="-1"><span lang="en">Join the waitlist</span><span lang="nb">Meld meg på</span></a></div>
 <footer>
-  <p>© 2026 Megin</p>
+  <p>© 2026 Megin</p><p class="om"><span lang="en">Screens are from the app in development.</span><span lang="nb">Skjermbildene er fra appen, som fortsatt bygges.</span></p>
   <nav aria-label="Footer">
     <a href="/privacy.html" lang="en">Privacy</a><a href="/personvern.html" lang="nb">Personvern</a>
     <a href="/support.html" lang="en">Support</a><a href="/support.html" lang="nb">Hjelp</a>
@@ -714,8 +804,6 @@ html.io .blk.in::before { transform:none }
 (function () {
   "use strict";
   var FN = "https://rogbwlmngjofojlubqip.supabase.co/functions/v1/waitlist";
-  var FILM = "";            // f.eks. "/film/okt.mp4" når opptaket har fått 9/10
-  var FILM_POSTER = "";     // f.eks. "/film/okt.jpg"
 
   var d = document, root = d.documentElement, loaded = Date.now();
   root.classList.add("js");
@@ -724,16 +812,16 @@ html.io .blk.in::before { transform:none }
 
   /* Språk: lagret valg, ellers norsk tidssone, ellers nettleserens (norsk for nb/nn/no), ellers engelsk. ?l=nb fra e-postlenkene vinner. */
   var T = {
-    en: { title: "Megin – Strength training and food, in one app", ph: "you@email.com",
+    en: { title: "Megin: Workout log and calorie tracker for iPhone", ph: "you@email.com",
       empty: "Enter your email address.", invalid: "Enter a valid email address, like name@example.com.", mean: "Did you mean ",
       rate: "Too many tries. Wait a few minutes and try again.", net: "Couldn’t connect. Check your connection and try again.",
       server: "Something went wrong on our side. Try again in a moment.", gone: "This link isn’t valid anymore.", copied: "Link copied", share: "Megin: strength training and food in one app. The first 1,000 on the waitlist get 3 months of Premium free.",
-      alt: "The Megin app during a workout: goblet squat, first set logged and the rest timer running.", toLight: "Switch to light appearance", toDark: "Switch to dark appearance" },
-    nb: { title: "Megin – Styrketrening og mat, i én app", ph: "deg@epost.no",
+      pause: "Pause the demo", play: "Play the demo", toLight: "Switch to light appearance", toDark: "Switch to dark appearance" },
+    nb: { title: "Megin: Treningsapp og kalorier for iPhone", ph: "deg@epost.no",
       empty: "Skriv inn e-postadressen din.", invalid: "Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no.", mean: "Mente du ",
       rate: "For mange forsøk. Vent noen minutter og prøv igjen.", net: "Fikk ikke kontakt. Sjekk nettet og prøv igjen.",
       server: "Noe gikk galt hos oss. Prøv igjen om litt.", gone: "Denne lenken virker ikke lenger.", copied: "Lenken er kopiert", share: "Megin: styrketrening og mat i én app. De første 1000 på ventelisten får 3 måneder Premium gratis.",
-      alt: "Megin-appen midt i en økt: goblet-knebøy, første sett ført og pausen går.", toLight: "Bytt til lyst utseende", toDark: "Bytt til mørkt utseende" }
+      pause: "Stopp demoen", play: "Spill av demoen", toLight: "Bytt til lyst utseende", toDark: "Bytt til mørkt utseende" }
   };
   var params = new URLSearchParams(location.search);
   /* Kilde: ?s= i lenken sier hvor du kom fra (tt, ig, reddit, del, annet). Alt annet blir «direkte». Sendes bare med påmeldingen:
@@ -753,30 +841,45 @@ html.io .blk.in::before { transform:none }
     }
     return "en";
   }
-  /* Bildet i telefonen: ett per drakt og språk. Bare det som vises, hentes. */
+  /* Bilder og film fra appen: ett sett per språk og drakt (/img/v2/<navn>-<språk>[-lys]). Hentes først når de nærmer seg skjermen. */
   var lang, theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-  var want = {};
-  /* WebP (ca. halv størrelse) med jpg som reserve. Det gamle bildet står til det nye er klart. */
-  function put(img, base, first) {
-    if (want[img.id] === base) return;
-    want[img.id] = base;
-    if (first) img.fetchPriority = "high";
-    var n = new Image(), tried = false;
-    var show = function () { if (want[img.id] === base) img.src = n.src; };
-    n.onerror = function () { if (!tried) { tried = true; n.src = base + ".jpg"; } };
-    if (!img.getAttribute("src")) { img.onerror = function () { img.onerror = null; img.src = base + ".jpg"; }; img.src = base + ".webp"; return; }
-    n.onload = function () { if (n.decode) n.decode().then(show, show); else show(); };
-    n.src = base + ".webp";
+  var med = $$("[data-m]"), ro = matchMedia("(prefers-reduced-motion: reduce)").matches, stopp = false;
+  function put(img, src) {
+    if (img._w === src) return;
+    img._w = src;
+    if (!img.getAttribute("src")) { img.src = src; return; }
+    var n = new Image(), vis = function () { if (img._w === src) img.src = src; };   /* det gamle bildet står til det nye er klart */
+    n.onload = function () { if (n.decode) n.decode().then(vis, vis); else vis(); };
+    n.src = src;
+  }
+  function film(m, base) {
+    var v = $("video", m);
+    if (!v || ro) return;
+    if (v._b !== base) {
+      v._b = base; v.classList.remove("gar"); v.textContent = "";
+      [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (k) { var s = d.createElement("source"); s.src = base + "." + k[0]; s.type = k[1]; v.appendChild(s); });
+      v.onplaying = function () { v.classList.add("gar"); $(".pause", m.closest(".device")).hidden = false; };
+      v.load();
+    }
+    if (m._syn && !stopp) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
   }
   function shots() {
-    var light = theme === "light", on = $(light ? "#shot-l" : "#shot"), off = $(light ? "#shot" : "#shot-l"), l = lang;
-    put(on, "/img/app-" + l + (light ? "-lys" : ""), true);
-    /* den andre drakten hentes i ro, så byttet er klart når man trykker */
-    var rest = function () { if (lang === l) put($(light ? "#shot" : "#shot-l"), "/img/app-" + l + (light ? "" : "-lys")); };
-    if (d.readyState === "complete") rest(); else window.addEventListener("load", function () { setTimeout(rest, 300); }, { once: true });
-    on.alt = T[l].alt; on.removeAttribute("aria-hidden"); on.classList.add("on");
-    off.alt = ""; off.setAttribute("aria-hidden", "true"); off.classList.remove("on");
+    var light = theme === "light", l = lang;
+    med.forEach(function (m) {
+      if (!m._naer) return;
+      var on = $(light ? ".l" : ".d", m), off = $(light ? ".d" : ".l", m), base = "/img/v2/" + m.getAttribute("data-m") + "-" + l;
+      put(on, base + (light ? "-lys" : "") + ".webp");
+      on.alt = m.getAttribute("data-" + l); on.removeAttribute("aria-hidden"); on.classList.add("on");
+      off.alt = ""; off.setAttribute("aria-hidden", "true"); off.classList.remove("on");
+      film(m, base + (light ? "-lys" : ""));
+    });
   }
+  med[0]._naer = true; $(theme === "light" ? ".l" : ".d", med[0]).fetchPriority = "high";
+  if ("IntersectionObserver" in window) {
+    var naer = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target._naer = true; naer.unobserve(e.target); shots(); } }); }, { rootMargin: "900px 0px" });
+    var syn = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._syn = e.isIntersecting; if (e.target._naer) shots(); }); }, { threshold: .15 });
+    med.forEach(function (m) { naer.observe(m); if ($("video", m)) syn.observe(m); });
+  } else med.forEach(function (m) { m._naer = m._syn = true; });
   /* Drakt: lagret valg, ellers systemets. Skriptet i <head> har alt satt data-theme, så ingenting blinker. */
   var themeB = $("#theme"), ttT = 0;
   function setTheme(t, save, smooth) {
@@ -785,7 +888,7 @@ html.io .blk.in::before { transform:none }
       root.classList.add("tt"); clearTimeout(ttT); ttT = setTimeout(function () { root.classList.remove("tt"); }, 480);
     }
     root.setAttribute("data-theme", t);
-    $$("meta[name=theme-color]").forEach(function (m) { m.content = t === "light" ? "#f0f1ee" : "#000000"; });
+    $$("meta[name=theme-color]").forEach(function (m) { m.content = t === "light" ? "#f2f2f5" : "#000000"; });
     if (save) store("megin-theme", t);
     if (lang) { themeB.setAttribute("aria-label", T[lang][t === "light" ? "toDark" : "toLight"]); shots(); }
   }
@@ -799,7 +902,7 @@ html.io .blk.in::before { transform:none }
   function seen(e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > -80 && r.top < innerHeight + 80; }
   function swap(l) {
     if (calm.matches || !d.body.animate || l === lang) { setLang(l, true); return; }
-    var parts = $$("h1, .kort, .lede, .join, .panel, .device, .blk, footer").filter(function (e) { return e.getClientRects().length; });
+    var parts = $$("h1, .tilb, .lede, .join, .panel, .device, .del, .blk, footer").filter(function (e) { return e.getClientRects().length; });
     var from = parts.map(function (e) { return e.getBoundingClientRect().top; });
     moves.forEach(function (m) { m.cancel(); }); moves = [];
     setLang(l, true);
@@ -815,7 +918,7 @@ html.io .blk.in::before { transform:none }
     root.setAttribute("data-lang", l);
     root.lang = l === "nb" ? "nb" : "en";
     d.title = T[l].title;
-    $("#email").placeholder = T[l].ph;
+    $("#email").placeholder = T[l].ph; $$(".pause").forEach(function (p) { p.setAttribute("aria-label", T[l][stopp ? "play" : "pause"]); });
     $("input[name=lang]").value = l; $("input[name=src]").value = SRC;
     setTheme(theme, false);
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === l)); });
@@ -908,7 +1011,7 @@ html.io .blk.in::before { transform:none }
     var cm = $("#msg-confirm"), w = $(".wait"), t0 = Date.now();
     cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
     send({ a: "confirm", t: confToken }).then(function (j) {
-      if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); $(".num4").textContent = ("000" + j.place).slice(-4); root.setAttribute("data-place", j.place); }
+      if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); root.setAttribute("data-place", j.place); }
       var next = j.ok ? "confirmed" : j.error === "token" ? "expired" : "";
       if (!next) throw new Error("server");
       /* vis overgangen rolig også når svaret kommer straks */
@@ -933,6 +1036,7 @@ html.io .blk.in::before { transform:none }
       $("#left-n").textContent = j.left.toLocaleString("en-US") + (j.plus ? "+" : "");
       $("#left-nb").textContent = j.left + (j.plus ? "+" : "");
       $("#left").classList.add("on");
+      $$(".igjen").forEach(function (e) { e.classList.add("on"); $(".ln", e).textContent = $("#left-n").textContent; $(".lnb", e).textContent = $("#left-nb").textContent; });
     }).catch(function () {});
   }
   offer(); setInterval(offer, 60000); d.addEventListener("visibilitychange", offer);
@@ -968,7 +1072,7 @@ html.io .blk.in::before { transform:none }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });
-    $$(".rv, .blk").forEach(function (el) { io.observe(el); });
+    $$(".rv, .blk, .del").forEach(function (el) { io.observe(el); });
   }
 
   /* Avslutningen: knappen tar deg opp til skjemaet og setter markøren i feltet. */
@@ -991,14 +1095,17 @@ html.io .blk.in::before { transform:none }
     });
   }
 
-  /* Opptaket: vises bare når FILM er fylt inn. Spiller av seg selv uten lyd, men ikke ved redusert bevegelse. */
-  if (FILM) {
-    var v = $("#film");
-    if (FILM_POSTER) v.poster = FILM_POSTER;
-    v.src = FILM; v.preload = "metadata";
-    if (still) { v.controls = true; v.removeAttribute("aria-hidden"); } else { v.autoplay = true; v.play().catch(function () {}); }
-    $$(".screen .sw").forEach(function (i) { i.alt = ""; });
-    root.classList.add("has-film");
+  /* Demoen kan stoppes (WCAG 2.2.2) */
+  $$(".pause").forEach(function (k, i, alle) { k.addEventListener("click", function () { stopp = !stopp; alle.forEach(function (p) { p.classList.toggle("av", stopp); p.setAttribute("aria-label", T[lang][stopp ? "play" : "pause"]); }); shots(); }); });
+
+  /* Fast knapp øverst når skjemaet er rullet bort og avslutningen ikke er framme */
+  $("#fast-go").addEventListener("click", function (e) { e.preventDefault(); $("#end-go").click(); });
+  if ("IntersectionObserver" in window) {
+    var fast = $("#fast"), sett = [false, false], se = function (i) { return function (es) {
+      var e = es[es.length - 1]; sett[i] = i ? e.isIntersecting : !e.isIntersecting && e.boundingClientRect.bottom < 0;
+      var pa = sett[0] && !sett[1]; fast.classList.toggle("pa", pa); fast.setAttribute("aria-hidden", String(!pa)); $("#fast-go").tabIndex = pa ? 0 : -1;
+    }; };
+    new IntersectionObserver(se(0)).observe(form); new IntersectionObserver(se(1)).observe($(".del.end"));
   }
 
   setLang(guess(), false);
