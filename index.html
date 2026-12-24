@@ -548,11 +548,10 @@ html.io .blk.in::before { transform:none }
 /* rett fra appen, uten ramme: samme bunn som siden */
 .flate { position:relative; margin:0 calc(var(--side) * -1) }
 .flate img { display:block; width:100%; height:auto } .flate .l { position:absolute; inset:0 }
-.opp .vis { margin-top:28px } .rek .vis, .sty .vis, .mat .vis { margin-top:24px }
+.opp .vis { margin-top:28px } .sty .vis, .mat .vis { margin-top:24px }
 .ord p { text-wrap:balance }
 /* tekstkanten i utsnittet (20 av 402) står rett under tekstkanten på siden */
 .sty .flate, .mat .flate { margin:0 -5.525% }
-.rek .flate { width:84%; max-width:300px; margin:0 auto } .rek .flate img { border-radius:5.78% / 4.135% }
 
 /* ── Gratis og Premium ── */
 .to { margin-top:40px; display:grid; gap:48px }
@@ -593,7 +592,6 @@ html:not([data-state="idle"]):not([data-state="expired"]) .fast { display:none }
   .device.s { --pw:360px; margin:0 auto } .device.s .clip { height:540px }
   .del:has(.device.s)::after { grid-column:1 / -1; order:3; margin:0 }
   .flate { margin:0 } .opp .flate { margin:0 -40px 0 0 } .sty .flate, .mat .flate { margin:0 -5.525% }
-  .rek .flate { width:auto; max-width:400px; margin:0 auto }
   .pris { padding-top:152px } .to { grid-template-columns:1fr 1fr; gap:72px; margin-top:56px }
   .pv { padding-top:152px } .pv .ord { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:end } .pv .ord p { margin:0 }
   .blk { margin-top:136px; padding-top:56px; grid-template-columns:1fr !important; gap:40px }
@@ -742,15 +740,11 @@ html.vt .device.s { view-transition-name:none }
     <div class="ord rv"><h2 id="h-opp"><span lang="en">Go heavier <span class="soft">when you’re ready.</span></span><span lang="nb">Vekten går opp <span class="soft">når du er klar.</span></span></h2><p><span lang="en">Hit every rep last time, and Megin suggests more today. You always have the final say.</span><span lang="nb">Klarte du alle repsene sist, foreslår Megin mer i dag. Du bestemmer alltid selv.</span></p></div>
     <div class="vis rv"><div class="flate" data-m="opp" data-en="Seated cable row in the app: goal 50 kg for 8, last time 45 kg for 12. Set 1 is logged with a trophy and plus 5 kg." data-nb="Sittende kabelroing i appen: mål 50 kg × 8, sist 45 × 12. Sett 1 er ført med pokal og +5 kg."><img class="sw d" width="1206" height="894" decoding="async" alt=""><img class="sw l" width="1206" height="894" decoding="async" alt=""></div></div>
   </section>
-  <section class="del rek snu" aria-labelledby="h-rek">
-    <div class="ord rv"><h2 id="h-rek"><span lang="en">Records are <span class="soft">worth showing.</span></span><span lang="nb">En rekord <span class="soft">skal synes.</span></span></h2><p><span lang="en">Each one becomes a card you can share.</span><span lang="nb">Hver av dem blir et kort du kan dele.</span></p></div>
-    <div class="vis rv"><div class="flate" data-m="plakat" data-en="A record card from the app: seated cable row, 50 kg for 10 reps, 5 kg more than before." data-nb="Et rekordkort fra appen: sittende kabelroing, 50 kg × 10 reps, 5 kg mer enn før."><img class="sw d" width="1038" height="1451" decoding="async" alt=""><img class="sw l" width="1038" height="1451" decoding="async" alt=""></div></div>
-  </section>
-  <section class="del sty" aria-labelledby="h-sty">
+  <section class="del sty snu" aria-labelledby="h-sty">
     <div class="ord rv"><h2 id="h-sty"><span lang="en">See how far <span class="soft">you’ve come.</span></span><span lang="nb">Se hvor langt <span class="soft">du har kommet.</span></span></h2><p><span lang="en">Gray is where you started, green is what you’ve added.</span><span lang="nb">Grått er der du startet, grønt er det du har lagt på.</span></p></div>
     <div class="vis rv"><div class="flate" data-m="styrke" data-en="Stronger since October: deadlift 77.5 kg, plus 27.5. Hip thrust 65 kg, plus 25. Squat 55 kg, plus 15. Bench press 40 kg, plus 10." data-nb="Sterkere siden oktober: markløft 77,5 kg, +27,5. Hip thrust 65 kg, +25. Knebøy 55 kg, +15. Benkpress 40 kg, +10."><img class="sw d" width="1206" height="516" decoding="async" alt=""><img class="sw l" width="1206" height="516" decoding="async" alt=""></div></div>
   </section>
-  <section class="del mat snu" aria-labelledby="h-mat">
+  <section class="del mat" aria-labelledby="h-mat">
     <div class="ord rv"><h2 id="h-mat"><span lang="en">Food, <span class="soft">without a second app.</span></span><span lang="nb">Maten, <span class="soft">uten en app til.</span></span></h2><p><span lang="en">Scan the barcode or search, and see protein and calories right on Home.</span><span lang="nb">Skann strekkoden eller søk, og se protein og kalorier rett på Hjem.</span></p></div>
     <div class="vis rv"><div class="flate" data-m="matdag" data-en="Food today: 79 of 135 grams of protein and 1,480 of 2,600 kcal." data-nb="Mat i dag: 79 av 135 g protein og 1480 av 2600 kcal."><img class="sw d" width="1206" height="342" decoding="async" alt=""><img class="sw l" width="1206" height="342" decoding="async" alt=""></div></div>
   </section>
