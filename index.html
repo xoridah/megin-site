@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-EeiXsVxfc/mV3TWc3imaNiddBlWimEqCjXcLx01XZ3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-IaJnlfYflBCQCCdcVQMnNLlWQICIn7V39tU78y5QW6Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin: Workout log and calorie tracker for iPhone</title>
 <meta name="description" content="Log sets in one tap, see what to lift next, and track calories and protein in the same iPhone app. Join the waitlist: the first 1,000 get 3 months of Premium free.">
@@ -205,6 +205,7 @@ h1 .soft { color:var(--ink3) }
 /* tilbudet: «full» når de 1000 er delt ut, da vises den vanlige teksten */
 .o-off, html[data-offer="full"] .o-on, .p-yes, html[data-place] .p-no { display:none }
 html[data-offer="full"] .o-off { display:block }
+html[data-offer="full"] #sent .o-off { display:inline }
 html[data-place] p.p-yes { display:block } html[data-place] span.p-yes { display:inline }
 /* Tilbudet til de 1000 første: metallkortet som bilde, og vilkåret som tekst rett ved siden av */
 .tilb { display:flex; align-items:center; gap:18px; margin:26px 0 0; max-width:480px }
@@ -421,6 +422,7 @@ html.rep .halo .flash { animation:flash 1.4s ease-out .66s }
    skjemaet glir over i kortet, overskriften og merket glir rolig til ny plass, ingressen tones ut.
    Navnene settes bare mens overgangen pågår (klassen .vt fra skriptet). ── */
 html.vt .device { view-transition-name:stage }
+.s-sen, html[data-later] .s-naa { display:none } html[data-later] .s-sen { display:revert }
 html.vt h1 { view-transition-name:h1 }
 html.vt header { view-transition-name:hdr }
 html.vt .lede { view-transition-name:lede }
@@ -670,14 +672,15 @@ html.vt .device.s { view-transition-name:none }
     </form>
 
     <div id="sent" class="panel" tabindex="-1" aria-labelledby="h-sent2">
-      <h2 id="h-sent2"><span lang="en">Check your inbox</span><span lang="nb">Sjekk e-posten din</span></h2>
-      <p><span lang="en">We sent a link to <b class="who">your email</b>. Tap it to get your number.</span><span lang="nb">Vi har sendt en lenke til <b class="who">e-posten din</b>. Trykk på den, så får du nummeret ditt.</span></p>
+      <h2 id="h-sent2"><span class="s-naa"><span lang="en">Check your inbox</span><span lang="nb">Sjekk e-posten din</span></span><span class="s-sen"><span lang="en">Your spot is saved</span><span lang="nb">Du er med</span></span></h2>
+      <p class="s-naa"><span lang="en">We sent a link to <b class="who">your email</b>. Tap it to get your <span class="o-on">number</span><span class="o-off">place on the list</span>.</span><span lang="nb">Vi har sendt en lenke til <b class="who">e-posten din</b>. Trykk på den, så <span class="o-on">får du nummeret ditt</span><span class="o-off">står du på listen</span>.</span></p>
+      <p class="s-sen"><span lang="en">Many people are joining right now, so the email with your link can take up to a day.</span><span lang="nb">Mange melder seg på akkurat nå, så <span class="nw">e-posten</span> med lenken kan bruke opptil et døgn.</span></p>
       <ol class="steps">
         <li class="now"><span lang="en">Confirm your email</span><span lang="nb">Bekreft e-posten</span></li>
         <li><span lang="en">Word when the beta opens</span><span lang="nb">Beskjed når betaen åpner</span></li>
         <li><span lang="en">Email on launch day</span><span lang="nb">E-post på lanseringsdagen</span></li>
       </ol>
-      <p><span lang="en">Nothing there after a minute? Check spam or promotions.</span><span lang="nb">Ingenting etter et minutt? Sjekk søppelpost eller kampanjer.</span></p>
+      <p class="s-naa"><span lang="en">Nothing there after a minute? Check spam or promotions.</span><span lang="nb">Ingenting etter et minutt? Sjekk søppelpost eller kampanjer.</span></p>
       <div class="act"><button type="button" class="link" data-go="idle"><span lang="en">Use a different email</span><span lang="nb">Bruk en annen e-post</span></button></div>
     </div>
 
@@ -820,7 +823,10 @@ html.vt .device.s { view-transition-name:none }
   var params = new URLSearchParams(location.search);
   /* Kilde: ?s= i lenken sier hvor du kom fra (tt, ig, reddit, del, annet). Alt annet blir «direkte». Sendes bare med påmeldingen:
      ingen informasjonskapsler, ingenting lagres i nettleseren, og ingenting om personen. */
-  var SRC = (function () { var s = String(params.get("s") || "").toLowerCase(); return ["tt", "ig", "reddit", "del", "annet"].indexOf(s) > -1 ? s : "direkte"; })();
+  var SRC = (function () { var s = String(params.get("s") || "").toLowerCase(); if (["tt", "ig", "reddit", "del", "annet"].indexOf(s) > -1) return s;
+    /* uten ?s= (lenken i bioen er bare meginapp.com): nettleseren sier hvilken side eller app du kom fra */
+    var f = String(document.referrer) + " " + navigator.userAgent;
+    return /\/\/([a-z0-9-]+\.)*instagram\.com|\bInstagram \d/i.test(f) ? "ig" : /\/\/([a-z0-9-]+\.)*tiktok\.com|musical_ly|BytedanceWebview|TikTok/i.test(f) ? "tt" : /\/\/([a-z0-9-]+\.)*(reddit\.com|redd\.it)/i.test(f) ? "reddit" : "direkte"; })();
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function guess() {
     var q = params.get("l"); if (q === "nb" || q === "en") return q;
@@ -993,7 +999,7 @@ html.vt .device.s { view-transition-name:none }
     busy = true; form.classList.add("busy"); form.setAttribute("aria-busy", "true"); $(".btn", form).disabled = true;
     send({ email: v, lang: lang, src: SRC, company: form.company.value, t: String(Date.now() - loaded) })
       .then(function (j) {
-        if (j.ok) { $$(".who").forEach(function (w) { w.textContent = v; }); setState("sent", true, function () { form.reset(); fixOffered = ""; rep(); }); }
+        if (j.ok) { if (j.later) root.setAttribute("data-later", ""); else root.removeAttribute("data-later"); $$(".who").forEach(function (w) { w.textContent = v; }); setState("sent", true, function () { form.reset(); fixOffered = ""; rep(); }); }
         else showErr(j.error === "invalid" ? "invalid" : j.status === 429 || j.error === "rate" ? "rate" : "server");
       })
       .catch(function () { showErr("net"); })
@@ -1006,6 +1012,7 @@ html.vt .device.s { view-transition-name:none }
     cm.textContent = ""; w.classList.remove("off"); $("#c-act").hidden = true; $("#c-info").hidden = false;
     send({ a: "confirm", t: confToken }).then(function (j) {
       if (j.ok && j.place > 0) { $$(".num").forEach(function (n) { n.textContent = fmt(j.place); }); root.setAttribute("data-place", j.place); }
+      if (j.ok) offer(true);
       var next = j.ok ? "confirmed" : j.error === "token" ? "expired" : "";
       if (!next) throw new Error("server");
       /* vis overgangen rolig også når svaret kommer straks */
@@ -1020,11 +1027,12 @@ html.vt .device.s { view-transition-name:none }
   /* Tilbudet til de 1000 første. Tallet kommer fra databasen og er alltid sant (OFFER i logic.ts).
      Uten svar står bare teksten. Oppdateres hvert minutt mens siden er synlig, så tallet går ned når noen melder seg på. */
   function fmt(n) { return lang === "nb" ? String(n) : n.toLocaleString("en-US"); }
-  function offer() {
+  function offer(ny) {
     if (d.hidden) return;
-    fetch(FN + "?a=offer", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch(FN + "?a=offer", { credentials: "omit", cache: ny === true ? "reload" : "default" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || typeof j.open !== "boolean") return;
       if (!j.open) { root.setAttribute("data-offer", "full"); return; }
+      root.removeAttribute("data-offer");
       /* 900+, 800+ … og det nøyaktige tallet når det er under 100 igjen */
       if (typeof j.left !== "number") return;
       $("#left-n").textContent = j.left.toLocaleString("en-US") + (j.plus ? "+" : "");
@@ -1041,7 +1049,7 @@ html.vt .device.s { view-transition-name:none }
     if (!unsubToken) { um.textContent = T[lang].gone; return; }
     ubox.classList.add("busy"); ub.disabled = true; um.textContent = "";
     send({ a: "unsub", t: unsubToken })
-      .then(function (j) { if (j.ok) { unsubToken = null; setState("unsubscribed", true); } else um.textContent = j.error === "token" ? T[lang].gone : T[lang].server; })
+      .then(function (j) { if (j.ok) { unsubToken = null; setState("unsubscribed", true); offer(true); } else um.textContent = j.error === "token" ? T[lang].gone : T[lang].server; })
       .catch(function () { um.textContent = T[lang].net; })
       .then(function () { ubox.classList.remove("busy"); ub.disabled = false; });
   });
