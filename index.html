@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-lI+uzjvO4FFgFZ5U7ewdnr/72DBxHy9p/1g4PXK8Fyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-IaJnlfYflBCQCCdcVQMnNLlWQICIn7V39tU78y5QW6Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin: Workout log and calorie tracker for iPhone</title>
 <meta name="description" content="Log sets in one tap, see what to lift next, and track calories and protein in the same iPhone app. Join the waitlist: the first 1,000 get 3 months of Premium free.">
@@ -85,7 +85,6 @@
   --ph-hi:rgba(255,255,255,.10); --ph-in:#060607; --ph-out:#000; --ph-sh:transparent; --ph-sh1:transparent; --ph-sh2:transparent; --ph-key:#232327; --ph-scr:#000;
   --glow-a:.30; --glow-b:.09; --ring:rgba(255,255,255,.06);
   --ease:cubic-bezier(.16,1,.3,1);
-  --jern:#0e0e10; --kl:rgba(255,255,255,.10); --km:rgba(0,0,0,.9); --vindu:#000; --vs:rgba(0,0,0,.9); --kornb:normal; --korna:.42; --sk-sk:transparent;
   --side:max(24px, env(safe-area-inset-left, 0px));
   color-scheme:dark;
 }
@@ -102,7 +101,6 @@
   --p0:#fbfbfa; --p1:#d3d5d0; --p2:#bfc2bc; --p3:#cfd1cc; --p4:#f3f4f1;
   --ph-hi:rgba(255,255,255,.75); --ph-in:#a7aaa4; --ph-out:rgba(16,19,23,.22); --ph-sh:rgba(16,19,23,.30); --ph-sh1:rgba(16,19,23,.10); --ph-sh2:rgba(16,19,23,.14); --ph-key:#b4b7b1; --ph-scr:#f2f2f3;
   --glow-a:.17; --glow-b:.05; --ring:rgba(16,19,23,.075);
-  --jern:#e4e5e8; --kl:rgba(255,255,255,.9); --km:rgba(16,19,23,.13); --vindu:#f2f2f4; --vs:rgba(16,19,23,.2); --kornb:multiply; --korna:.5; --sk-sk:rgba(16,19,23,.28);
   color-scheme:light;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) {
@@ -115,7 +113,6 @@
   --p0:#fbfbfa; --p1:#d3d5d0; --p2:#bfc2bc; --p3:#cfd1cc; --p4:#f3f4f1;
   --ph-hi:rgba(255,255,255,.75); --ph-in:#a7aaa4; --ph-out:rgba(16,19,23,.22); --ph-sh:rgba(16,19,23,.30); --ph-sh1:rgba(16,19,23,.10); --ph-sh2:rgba(16,19,23,.14); --ph-key:#b4b7b1; --ph-scr:#f2f2f3;
   --glow-a:.17; --glow-b:.05; --ring:rgba(16,19,23,.075);
-  --jern:#e4e5e8; --kl:rgba(255,255,255,.9); --km:rgba(16,19,23,.13); --vindu:#f2f2f4; --vs:rgba(16,19,23,.2); --kornb:multiply; --korna:.5; --sk-sk:rgba(16,19,23,.28);
   color-scheme:light;
 } }
 *, *::before, *::after { box-sizing:border-box }
@@ -608,84 +605,6 @@ html.vt .fast { display:none }
 .opp .flate { -webkit-mask-image:linear-gradient(transparent, #000 4.5%); mask-image:linear-gradient(transparent, #000 4.5%) }
 html.vt .device.s { view-transition-name:none }
 .end h2 .o-on { display:inline } html[data-offer="full"] .end h2 .o-on { display:none } html[data-offer="full"] .end h2 .o-off { display:inline }
-
-/* ══ Side v3 «Jern» ══ Samme innhold, tyngre uttrykk: støpejern i stedet for glød, flater med kant, vinduer i en vegg.
-   Skivene er laget i kode (verktoy/skive.py) og ruller med siden (bare transform). Ingen glød, ingen bokser rundt tekst. */
-h1, .del h2, .blk h2 { font-weight:800 }
-.skive { position:absolute; z-index:-1; pointer-events:none; -webkit-user-select:none; user-select:none }
-.skive img { display:block; width:100%; height:auto; transform:rotate(calc(var(--p, 0) * var(--grader, 46deg))) }
-/* toppen: 20 kg-skiva står bak telefonen */
-.s20 { --grader:-40deg; width:calc(var(--pw) * 1.9); left:calc(50% - var(--pw) * .7); top:50%; margin-top:calc(var(--pw) * -.9); animation:skinn 1.5s var(--ease) .45s both }
-@keyframes skinn { from { opacity:0; transform:translateX(70px) rotate(22deg) } }
-@media (max-width:899px) {
-  /* telefonen og skiva står bak en kant: kuttet er et gulv, ikke en tilfeldig klipping */
-  .s20 { width:calc(var(--pw) * 1.72); left:calc(50% - var(--pw) * .62); top:auto; margin:0; bottom:calc(var(--pw) * -.82); clip-path:inset(0 0 47.7% 0); animation-name:fade }
-  .device.d0::after { content:""; position:absolute; z-index:3; bottom:0; left:50%; width:100vw; margin-left:-50vw; height:1px; background:var(--line2) }
-  .d0 .clip { height:calc(var(--pw) * .907) }
-  #tilbud { margin-top:18px }
-}
-/* nummeret på delen: samme oransje merke som settet du står på i appen */
-.nr { display:flex; align-items:center; gap:10px; margin:0 0 18px !important; font:700 13px/1 "Archivo", sans-serif !important; letter-spacing:.14em; color:var(--ink3) !important; font-variant-numeric:tabular-nums; max-width:none }
-.nr::before { content:""; width:4px; height:15px; border-radius:1px; background:var(--signal) }
-.del:has(.device.s)::after { display:none }
-.hjm { padding-bottom:0 }
-@media (max-width:899px) { .intro { padding-bottom:12px } .hjm { padding-top:60px } }
-
-/* ── Jernveggen: én flate i full bredde med kant oppe og nede. Utsnittene fra appen står som vinduer i den. ── */
-.vegg { position:relative; isolation:isolate; padding-bottom:76px }
-.vegg::before { content:""; position:absolute; z-index:-2; top:0; bottom:0; left:50%; width:100vw; margin-left:-50vw;
-  background:url(/img/v3/korn.png) 0 0/128px, var(--jern); box-shadow:inset 0 1px 0 var(--kl), inset 0 -1px 0 var(--kl) }
-.vegg .del { padding-top:60px }
-.vegg .vis { position:relative; z-index:0; margin-top:30px }
-.vegg .flate, .vegg .sty .flate, .vegg .mat .flate { margin:0; padding:10px 0; border-radius:24px; overflow:hidden; background:var(--vindu);
-  box-shadow:0 0 0 1px var(--km), 0 1.5px 0 1px var(--kl); -webkit-mask-image:none; mask-image:none }
-.vegg .flate .l { inset:10px 0 }
-.vegg .flate::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 3px 10px var(--vs), inset 0 0 0 1px var(--km) }
-/* 5 kg-skiva ruller inn bak vinduet når «+5 kg» kommer til syne */
-.vegg .opp .vis { margin-top:116px }
-.s5 { --w:152px; --grader:36deg; width:var(--w); right:18px; top:calc(var(--w) * -.62); transform:translateX(calc(var(--p, 0) * 48px)) }
-
-/* ── Gratis og Premium: én tabell ── */
-.pris { padding-top:84px }
-.plan { width:100%; margin-top:30px; border-collapse:collapse; font-size:16px; line-height:1.3 }
-.plan thead th { width:56px; padding:0 0 12px; text-align:center; font:700 12px/1 "Archivo", sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3) }
-.plan thead th:last-child { width:78px; color:var(--ink) }
-.plan tbody tr { border-top:1px solid var(--line) }
-.plan tbody tr.p0 { border-top:1px solid var(--line2) }
-.plan tbody th { padding:12px 10px 12px 0; text-align:left; font-weight:500; text-wrap:balance }
-.plan .p th { font-weight:600 }
-.plan small { display:block; margin-top:2px; font-size:14px; font-weight:400; color:var(--ink2) }
-.plan td { text-align:center; vertical-align:middle }
-.plan svg { display:inline-block; vertical-align:middle; width:20px; height:20px; fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
-.plan td:nth-child(2) svg { stroke:var(--ink3) }
-.plan .nei i { display:inline-block; vertical-align:middle; width:10px; height:2px; border-radius:1px; background:var(--track) }
-
-/* ── Personvern og spørsmål i én flate ── */
-.bunn { margin-top:84px; padding-bottom:64px }
-.bunn .pv { padding-top:64px }
-.bunn .blk { margin-top:44px; padding-top:36px; gap:18px }
-.bunn .faq { gap:20px }
-
-/* ── Avslutningen: skiva står bak kortet ── */
-.del.end { padding:76px 0 56px }
-.end .tilb.stor { position:relative; isolation:isolate; margin-top:84px }
-.s20e { --grader:38deg; width:66%; right:-9%; top:-27%; transform:translateX(calc(var(--p, 0) * 84px)) }
-
-@media (min-width:900px) {
-  h1 { font-size:clamp(2.6rem, min(4.95vw, 7vh), 4rem) }
-  .d0 .clip { overflow:visible }
-  .nr { margin-bottom:22px !important }
-  .vegg { padding-bottom:128px } .vegg .del { padding-top:128px !important }
-  .vegg .flate { max-width:520px } .vegg .opp .flate { margin:0 } .vegg .snu .flate { margin-left:auto }
-  .vegg .opp .vis { margin-top:0 !important } .s5 { --w:190px; right:auto; left:calc(min(100%, 520px) - 232px) }
-  .pris { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:72px; align-items:start; padding-top:136px }
-  .plan { margin-top:8px; font-size:17px } .plan thead th { width:84px } .plan thead th:last-child { width:96px } .plan tbody th { padding:13px 12px 13px 0 }
-  .bunn { margin-top:136px; padding-bottom:112px; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:72px; align-items:start }
-  .bunn .pv { padding-top:112px } .bunn .pv .ord { display:block } .bunn .pv .ord p { margin-top:20px }
-  .bunn .blk { margin-top:0; padding-top:112px; gap:28px } .bunn .blk::before { display:none } .bunn .faq { grid-template-columns:1fr; gap:26px }
-  .del.end { padding:136px 0 112px } .end .tilb.stor { margin-top:0 } .s20e { width:70%; right:-14%; top:-30% }
-}
-.skive::before { content:""; position:absolute; inset:1.2%; border-radius:50%; box-shadow:0 10px 22px var(--sk-sk) }   /* skygge i lys drakt; står stille mens skiva ruller */
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -807,7 +726,9 @@ h1, .del h2, .blk h2 { font-weight:800 }
   <!-- Appen: økten i en iPhone-ramme. Skriptet setter inn bildet på riktig språk; uten skript vises det engelske.
        Opptaket av økten kan legges oppå senere: fyll inn FILM nederst i skriptet. -->
   <figure class="device d0">
-    <div class="skive s20" aria-hidden="true"><img src="/img/v3/skive.webp" width="900" height="900" alt="" decoding="async"></div>
+    <div class="halo" aria-hidden="true"><i class="glow"></i><i class="flash"></i>
+      <svg viewBox="-230 -230 460 460" focusable="false"><circle r="118"/><circle r="166"/><circle r="222"/><circle class="rip r1" r="86"/><circle class="rip r2" r="86"/></svg>
+    </div>
     <div class="clip"><div class="ph"><div class="phone"><div class="screen" data-m="okt" data-en="The Megin app during a workout. One tap logs set 2 of squats, 55 kg for 9 reps, and the rest timer starts." data-nb="Megin-appen midt i en økt. Ett trykk fører sett 2 i knebøy, 55 kg og 9 reps, og pausen starter."><noscript><img class="nojs" src="/img/v2/okt-en.webp" width="804" height="1748" alt="The Megin app during a workout."></noscript><img class="sw d" width="804" height="1748" decoding="async" alt=""><img class="sw l" width="804" height="1748" decoding="async" alt=""><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div></div></div>
     <button type="button" class="pause" hidden><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.6v10.8l8.6-5.4z"/></svg></button>
   </figure>
@@ -818,10 +739,9 @@ h1, .del h2, .blk h2 { font-weight:800 }
     <div class="ord rv"><h2 id="h-hjm"><span lang="en">See what <span class="soft">you’re training.</span></span><span lang="nb">Se hva <span class="soft">du skal trene.</span></span></h2><p><span lang="en">Tap an exercise, and only the muscles it works light up.</span><span lang="nb">Trykk på en øvelse, så lyser bare musklene den treffer.</span></p></div>
     <div class="vis rv"><div class="device s"><div class="clip"><div class="ph"><div class="phone"><div class="screen" data-m="hjem" data-en="Home in the app: today’s workout, Full Body A, with its muscles lit on the body. Tapping squat, bench press and cable row lights only their muscles." data-nb="Hjem i appen: dagens økt, Helkropp A, med musklene lyst opp på kroppen. Trykk på knebøy, benkpress og kabelroing lyser bare opp musklene deres."><img class="sw d" width="804" height="1748" decoding="async" alt=""><img class="sw l" width="804" height="1748" decoding="async" alt=""><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div></div></div><button type="button" class="pause" hidden><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.6v10.8l8.6-5.4z"/></svg></button></div></div>
   </section>
-  <div class="vegg">
   <section class="del opp" aria-labelledby="h-opp">
     <div class="ord rv"><h2 id="h-opp"><span lang="en">Go heavier <span class="soft">when you’re ready.</span></span><span lang="nb">Vekten går opp <span class="soft">når du er klar.</span></span></h2><p><span lang="en">Hit every rep last time, and Megin suggests more today. You always have the final say.</span><span lang="nb">Klarte du alle repsene sist, foreslår Megin mer i dag. Du bestemmer alltid selv.</span></p></div>
-    <div class="vis rv"><div class="skive s5" aria-hidden="true"><img src="/img/v3/skive5.webp" width="520" height="520" alt="" decoding="async" loading="lazy"></div><div class="flate" data-m="opp" data-en="Seated cable row in the app: goal 50 kg for 8, last time 45 kg for 12. Set 1 is logged with a trophy and plus 5 kg." data-nb="Sittende kabelroing i appen: mål 50 kg × 8, sist 45 × 12. Sett 1 er ført med pokal og +5 kg."><img class="sw d" width="1206" height="894" decoding="async" alt=""><img class="sw l" width="1206" height="894" decoding="async" alt=""></div></div>
+    <div class="vis rv"><div class="flate" data-m="opp" data-en="Seated cable row in the app: goal 50 kg for 8, last time 45 kg for 12. Set 1 is logged with a trophy and plus 5 kg." data-nb="Sittende kabelroing i appen: mål 50 kg × 8, sist 45 × 12. Sett 1 er ført med pokal og +5 kg."><img class="sw d" width="1206" height="894" decoding="async" alt=""><img class="sw l" width="1206" height="894" decoding="async" alt=""></div></div>
   </section>
   <section class="del sty snu" aria-labelledby="h-sty">
     <div class="ord rv"><h2 id="h-sty"><span lang="en">See how far <span class="soft">you’ve come.</span></span><span lang="nb">Se hvor langt <span class="soft">du har kommet.</span></span></h2><p><span lang="en">Gray is where you started, green is what you’ve added.</span><span lang="nb">Grått er der du startet, grønt er det du har lagt på.</span></p></div>
@@ -831,12 +751,13 @@ h1, .del h2, .blk h2 { font-weight:800 }
     <div class="ord rv"><h2 id="h-mat"><span lang="en">Food, <span class="soft">without a second app.</span></span><span lang="nb">Maten, <span class="soft">uten en app til.</span></span></h2><p><span lang="en">Scan the barcode or search, and see protein and calories right on Home.</span><span lang="nb">Skann strekkoden eller søk, og se protein og kalorier rett på Hjem.</span></p></div>
     <div class="vis rv"><div class="flate" data-m="matdag" data-en="Food today: 79 of 135 grams of protein and 1,480 of 2,600 kcal." data-nb="Mat i dag: 79 av 135 g protein og 1480 av 2600 kcal."><img class="sw d" width="1206" height="342" decoding="async" alt=""><img class="sw l" width="1206" height="342" decoding="async" alt=""></div></div>
   </section>
-  </div>
   <section class="del pris" aria-labelledby="h-pris">
     <h2 id="h-pris" class="rv"><span lang="en">Free to train. <span class="soft">Premium to go deeper.</span></span><span lang="nb">Gratis å trene med. <span class="soft">Premium går dypere.</span></span></h2>
-    <table class="plan rv"><thead><tr><td></td><th scope="col"><span lang="en">Free</span><span lang="nb">Gratis</span></th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row"><span lang="en">Unlimited workout logging</span><span lang="nb">Logging uten grense</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">A plan that fits your week</span><span lang="nb">Plan som følger uken din</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">A suggested weight for every set</span><span lang="nb">Forslag til vekt i hvert sett</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">281 exercises with guides</span><span lang="nb">281 øvelser med veiledning</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">Your own programs</span><span lang="nb">Egne programmer</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">Food diary and barcode scanner</span><span lang="nb">Matdagbok og strekkodeskanner</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr><th scope="row"><span lang="en">Export and backup</span><span lang="nb">Eksport og sikkerhetskopi</span></th><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr class="p p0"><th scope="row"><span lang="en">Weekly report</span><span lang="nb">Ukerapport</span><small><span lang="en">What went up, and one tip</span><span lang="nb">Hva som gikk opp, og ett råd</span></small></th><td class="nei"><i aria-hidden="true"></i><span class="sr"><span lang="en">Not included</span><span lang="nb">Ikke med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr class="p"><th scope="row"><span lang="en">Goals with a forecast</span><span lang="nb">Mål med prognose</span><small><span lang="en">See when you’ll get there</span><span lang="nb">Se når du er framme</span></small></th><td class="nei"><i aria-hidden="true"></i><span class="sr"><span lang="en">Not included</span><span lang="nb">Ikke med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr class="p"><th scope="row"><span lang="en">Analysis</span><span lang="nb">Analyse</span><small><span lang="en">Sets per muscle and strength level</span><span lang="nb">Sett per muskel og styrkenivå</span></small></th><td class="nei"><i aria-hidden="true"></i><span class="sr"><span lang="en">Not included</span><span lang="nb">Ikke med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr class="p"><th scope="row"><span lang="en">Calorie goal that adjusts</span><span lang="nb">Kalorimål som justerer seg</span><small><span lang="en">Follows your weight and your food</span><span lang="nb">Følger vekten og maten din</span></small></th><td class="nei"><i aria-hidden="true"></i><span class="sr"><span lang="en">Not included</span><span lang="nb">Ikke med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr><tr class="p"><th scope="row"><span lang="en">Measurements and photos</span><span lang="nb">Kroppsmål og bilder</span><small><span lang="en">See the change over time</span><span lang="nb">Se endringen over tid</span></small></th><td class="nei"><i aria-hidden="true"></i><span class="sr"><span lang="en">Not included</span><span lang="nb">Ikke med</span></span></td><td><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span class="sr"><span lang="en">Included</span><span lang="nb">Med</span></span></td></tr></tbody></table>
+    <div class="to">
+      <div class="gr rv"><h3><span lang="en">Free</span><span lang="nb">Gratis</span></h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Unlimited workout logging</span><span lang="nb">Logging uten grense</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">A plan that fits your week</span><span lang="nb">Plan som følger uken din</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">A suggested weight for every set</span><span lang="nb">Forslag til vekt i hvert sett</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">281 exercises with guides</span><span lang="nb">281 øvelser med veiledning</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Your own programs</span><span lang="nb">Egne programmer</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Food diary and barcode scanner</span><span lang="nb">Matdagbok og strekkodeskanner</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><span lang="en">Export and backup</span><span lang="nb">Eksport og sikkerhetskopi</span></span></li></ul></div>
+      <div class="pr rv"><h3>Premium</h3><p class="alt"><span lang="en">Everything in Free, and:</span><span lang="nb">Alt i Gratis, og:</span></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Weekly report</span><span lang="nb">Ukerapport</span></b><small><span lang="en">What went up, and one tip</span><span lang="nb">Hva som gikk opp, og ett råd</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Goals with a forecast</span><span lang="nb">Mål med prognose</span></b><small><span lang="en">See when you’ll get there</span><span lang="nb">Se når du er framme</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Analysis</span><span lang="nb">Analyse</span></b><small><span lang="en">Sets per muscle and strength level</span><span lang="nb">Sett per muskel og styrkenivå</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Calorie goal that adjusts</span><span lang="nb">Kalorimål som justerer seg</span></b><small><span lang="en">Follows your weight and your food</span><span lang="nb">Følger vekten og maten din</span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.6l4.2 4.2L18.8 7.6"/></svg><span><b><span lang="en">Measurements and photos</span><span lang="nb">Kroppsmål og bilder</span></b><small><span lang="en">See the change over time</span><span lang="nb">Se endringen over tid</span></small></span></li></ul></div>
+    </div>
   </section>
-  <div class="vegg bunn">
   <section class="del pv" aria-labelledby="h-pv">
     <div class="ord rv"><h2 id="h-pv"><span lang="en">Your training <span class="soft">stays on your phone.</span></span><span lang="nb">Treningen din <span class="soft">ligger på telefonen.</span></span></h2>
     <p><span lang="en">No account needed. Create one if you want a copy for your next phone. No ads, and we never sell your data. <a href="/privacy.html">Privacy</a></span><span lang="nb">Du trenger ingen konto. Lag en hvis du vil ha en kopi til neste telefon. Ingen reklame, og vi selger aldri dataene dine. <a href="/personvern.html">Personvern</a></span></p></div>
@@ -858,10 +779,9 @@ h1, .del h2, .blk h2 { font-weight:800 }
       </div>
     </dl>
   </section>
-  </div>
 
   <section class="del end" aria-labelledby="h-end">
-    <div class="ord"><h2 class="rv" id="h-end"><span class="o-on"><span lang="en">Be among <span class="soft">the first 1,000.</span></span><span lang="nb">Bli en av <span class="soft">de 1000 første.</span></span></span><span class="o-off"><span lang="en">Be there <span class="soft">on day one.</span></span><span lang="nb">Vær med <span class="soft">fra dag én.</span></span></span></h2><div class="tilb o-on stor rv"><div class="skive s20e" aria-hidden="true"><img src="/img/v3/skive.webp" width="900" height="900" alt="" decoding="async" loading="lazy"></div><img lang="en" src="/img/kort-en.webp" width="1000" height="674" alt="Megin card: 3 months of Premium, free" loading="lazy"><img lang="nb" src="/img/kort-nb.webp" width="1000" height="674" alt="Megin-kort: 3 måneder Premium gratis" loading="lazy"><div class="t-ord"><p class="t-igjen"><span class="igjen"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b class="ln" lang="en"></b><b class="lnb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span></p></div></div>
+    <div class="ord"><h2 class="rv" id="h-end"><span class="o-on"><span lang="en">Be among <span class="soft">the first 1,000.</span></span><span lang="nb">Bli en av <span class="soft">de 1000 første.</span></span></span><span class="o-off"><span lang="en">Be there <span class="soft">on day one.</span></span><span lang="nb">Vær med <span class="soft">fra dag én.</span></span></span></h2><div class="tilb o-on stor rv"><img lang="en" src="/img/kort-en.webp" width="1000" height="674" alt="Megin card: 3 months of Premium, free" loading="lazy"><img lang="nb" src="/img/kort-nb.webp" width="1000" height="674" alt="Megin-kort: 3 måneder Premium gratis" loading="lazy"><div class="t-ord"><p class="t-igjen"><span class="igjen"><span class="l0"><span lang="en">Only 1,000 spots</span><span lang="nb">Bare 1000 plasser</span></span><span class="l1"><b class="ln" lang="en"></b><b class="lnb" lang="nb"></b> <span lang="en">spots left</span><span lang="nb">plasser igjen</span></span></span></p></div></div>
     <a class="btn rv" href="#join" id="end-go"><span lang="en">Join the waitlist</span><span lang="nb">Meld meg på</span></a></div>
   </section>
 </div>
@@ -1155,22 +1075,6 @@ h1, .del h2, .blk h2 { font-weight:800 }
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });
     $$(".rv, .blk, .del").forEach(function (el) { io.observe(el); });
-  }
-
-  /* Skivene ruller med siden. --p: 1 = under midten av skjermen, 0 = midt på. Bare transform, én måling per bilde, og ingenting ved redusert bevegelse. */
-  var skiver = $$(".skive");
-  if (!still && skiver.length) {
-    var rT = 0, rull = function () {
-      rT = 0; var vh = innerHeight;
-      skiver.forEach(function (e) {
-        var b = e.parentNode.getBoundingClientRect(); if (b.bottom < -300 || b.top > vh + 300) return;
-        var p = (b.top + b.height / 2 - vh / 2) / vh;
-        if (!e.classList.contains("s20")) p = Math.max(0, Math.min(1, p * 2.4));   /* ruller inn og blir stående */
-        e.style.setProperty("--p", p.toFixed(3));
-      });
-    };
-    addEventListener("scroll", function () { if (!rT) rT = requestAnimationFrame(rull); }, { passive: true });
-    addEventListener("resize", rull); rull();
   }
 
   /* Avslutningen: knappen tar deg opp til skjemaet og setter markøren i feltet. */
