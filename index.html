@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-ZzOvyQuEQlL+/tTl9PVGVaT0mkQILRUrout6myFoSGw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BH8+2Bwfk5fwkP8L/20p0mneMOopTE5wN1wdh20QbDA=' 'sha256-FJCxyabbNnHglTRjVH/rF/mbonG0qj9GUxuhXNEnCJI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://rogbwlmngjofojlubqip.supabase.co; form-action https://rogbwlmngjofojlubqip.supabase.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Megin: Workout log and calorie tracker for iPhone</title>
 <meta name="description" content="Log sets in one tap, see what to lift next, and track calories and protein in the same iPhone app. Join the waitlist: the first 1,000 get 3 months of Premium free.">
@@ -823,12 +823,16 @@ html.vt .device.s { view-transition-name:none }
       pause: "Stopp demoen", play: "Spill av demoen", toLight: "Bytt til lyst utseende", toDark: "Bytt til mørkt utseende" }
   };
   var params = new URLSearchParams(location.search);
-  /* Kilde: ?s= i lenken sier hvor du kom fra (tt, ig, reddit, del, annet). Alt annet blir «direkte». Sendes bare med påmeldingen:
+  /* Kilde: ?s= i lenken sier hvor du kom fra (tt, ig, reddit, del, annet). Alt annet blir «direkte». Sendes med påmeldingen og med tellingen under:
      ingen informasjonskapsler, ingenting lagres i nettleseren, og ingenting om personen. */
   var SRC = (function () { var s = String(params.get("s") || "").toLowerCase(); if (["tt", "ig", "reddit", "del", "annet"].indexOf(s) > -1) return s;
     /* uten ?s= (lenken i bioen er bare meginapp.com): nettleseren sier hvilken side eller app du kom fra */
     var f = String(document.referrer) + " " + navigator.userAgent;
     return /\/\/([a-z0-9-]+\.)*instagram\.com|\bInstagram \d/i.test(f) ? "ig" : /\/\/([a-z0-9-]+\.)*tiktok\.com|musical_ly|BytedanceWebview|TikTok/i.test(f) ? "tt" : /\/\/([a-z0-9-]+\.)*(reddit\.com|redd\.it)/i.test(f) ? "reddit" : "direkte"; })();
+  /* Telling: bare antall per dag og kilde (view = siden vist, start = begynte å skrive e-posten, done = sendte skjemaet). Ingen ID, ingenting lagres
+     i nettleseren, og siden virker likt om kallet feiler. Lenkene fra e-postene telles ikke. Automatiske nettlesere telles ikke. */
+  var talt = {};
+  function tell(e) { if (talt[e] || navigator.webdriver) return; talt[e] = 1; try { fetch(FN.replace("waitlist", "stats"), { method: "POST", body: new URLSearchParams({ e: e, k: SRC }), credentials: "omit", mode: "cors", keepalive: true, referrerPolicy: "no-referrer" }).catch(function () {}); } catch (x) {} }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function guess() {
     var q = params.get("l"); if (q === "nb" || q === "en") return q;
@@ -979,7 +983,7 @@ html.vt .device.s { view-transition-name:none }
     if (key === "empty" || key === "invalid") email.setAttribute("aria-invalid", "true");
     var fr = form.getBoundingClientRect(); if (fr.top < 0 || msg.getBoundingClientRect().bottom > (window.visualViewport ? visualViewport.height : innerHeight) - 60) form.scrollIntoView({ block: "center", behavior: "smooth" });
   }
-  email.addEventListener("input", function () { if (lastErr) clearErr(); });
+  email.addEventListener("input", function () { tell("start"); if (lastErr) clearErr(); });
 
   function send(body) {
     /* Henger nettet, gir vi opp etter 15 s, så knappen aldri blir stående og snurre */
@@ -1003,7 +1007,7 @@ html.vt .device.s { view-transition-name:none }
     busy = true; form.classList.add("busy"); form.setAttribute("aria-busy", "true"); $(".btn", form).disabled = true;
     send({ email: v, lang: lang, src: SRC, company: form.company.value, t: String(Date.now() - loaded) })
       .then(function (j) {
-        if (j.ok) { if (j.later) root.setAttribute("data-later", ""); else root.removeAttribute("data-later"); $$(".who").forEach(function (w) { w.textContent = v; }); setState("sent", true, function () { form.reset(); fixOffered = ""; rep(); }); }
+        if (j.ok) { tell("done"); if (j.later) root.setAttribute("data-later", ""); else root.removeAttribute("data-later"); $$(".who").forEach(function (w) { w.textContent = v; }); setState("sent", true, function () { form.reset(); fixOffered = ""; rep(); }); }
         else showErr(j.error === "invalid" ? "invalid" : j.status === 429 || j.error === "rate" ? "rate" : "server");
       })
       .catch(function () { showErr("net"); })
@@ -1116,6 +1120,7 @@ html.vt .device.s { view-transition-name:none }
 
   setLang(guess(), false);
   if (confToken) confirmNow();
+  else if (root.getAttribute("data-state") === "idle" || !root.getAttribute("data-state")) tell("view");
 })();
 </script>
 </body>
