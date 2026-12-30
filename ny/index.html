@@ -726,6 +726,10 @@ html:is([data-state="sent"],[data-state="confirm"],[data-state="confirmed"],[dat
 /* v12: all tekst kommer inn på samme måte, og trekker seg tilbake når man ruller opp */
 @media(prefers-reduced-motion:no-preference){.hva{animation:rise .85s var(--ease) .82s both}
 html.io .ent{opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s cubic-bezier(.3,0,.3,1),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}html.io .ent.inn{opacity:1;transform:none}}
+/* gløden ligger alltid bak tekst og skjema, også mens språket byttes (da ble den borte et øyeblikk over feltet) */
+.top{z-index:3}.hero{position:relative}.hero>h1,.hero>.hva,.hero>.join,.hero>.fine,.hero>.panel,.hero .fine{position:relative;z-index:2}
+/* varm glød bak kortet */
+.sc-kort .lerret::before{content:"";position:absolute;left:50%;top:50%;width:min(150cqw,900px);aspect-ratio:1.25;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,90,31,.26),rgba(255,90,31,.09) 48%,transparent);pointer-events:none}
 /* linjen øverst tar fargen til delen under */
 .fast{transition:transform .45s var(--ease),background-color .3s ease,color .3s ease!important}.fast .f-logo,.fast .btn{transition:color .3s,fill .3s,background-color .3s,transform .2s}
 .fast.m{background:#000!important}.fast.m .f-logo{color:#f5f5f7!important;--ink:#f5f5f7}.fast.m .btn{background:#f5f5f7;color:#0a0a0b}
